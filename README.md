@@ -620,6 +620,9 @@ distance from the root.
   ±90 — and **Write to Tree** stays disabled until all are valid.
 - **Only what you changed is written.** Untouched branch lengths keep every digit; data
   the editor does not show (sequence annotations, lineages, polygons) survives.
+- **Display Node Data follows the node**: when something writes to it — another window, an
+  import, a tool — the window shows the new values (since 0.11.205); an Edit Node Data window
+  keeps what you are typing.
 - **Several sequences per node** (a protein and its mRNA): one card each, **+ Add
   sequence** / **×**. The sequence box counts residues and cleans pasted text on write.
 - **Links in Display Node Data.** A value that names a database record opens it in
@@ -1487,13 +1490,14 @@ is refused.
 | --- | --- |
 | `-size=<W>x<H><unit>` | figure size — `170x120mm`, `8x6in`, `1200x900px`. Default `180x130mm` |
 | `-dpi=<n>` | dots per inch, default `300` |
-| `-style=<s>` | `rectangular` (default), `circular` or `unrooted` |
+| `-style=<s>` | `rectangular`, `circular` or `unrooted`. Default: the layout of the [figure saved with the tree](#the-figure-saved-with-the-tree), else `rectangular` |
 | `-labels=<d>` | in `circular` and `unrooted`: `radial` (default — names ride the spoke) or `horizontal`. Pin it in a script whose figure must not change between versions |
 | `-phylogram` | draw branch lengths to scale |
 | `-cladogram` | ignore branch lengths |
 | `-support` | show confidence / support values |
 | `-bl` | show branch-length values |
 | `-color=<ref>` | colour tips by a metadata field, e.g. `data:host` |
+| `-nofigure` | ignore the [figure saved with the tree](#the-figure-saved-with-the-tree): documented defaults and these options only |
 | `-help` | the option list |
 
 Without `-phylogram` or `-cladogram`, a tree with branch lengths is drawn as a phylogram.
@@ -1542,9 +1546,9 @@ done
 
 ### The same command gives the same figure
 
-The render starts from documented defaults plus your options — **never** from what you
-last set in the window, which would make one command draw different figures on different
-machines. Your saved settings are neither read nor changed.
+The render starts from documented defaults, the figure saved with the tree and your
+options — **never** from what you last set in the window, which would make one command draw
+different figures on different machines. Your saved settings are neither read nor changed.
 
 It draws in the font that comes with Archaeopteryx, Source Sans 3, as the window does, not
 in one installed on the machine. Until 0.11.204 it drew in an installed font, so labels
@@ -1563,12 +1567,24 @@ xvfb-run -a java -cp forester.jar org.forester.application.aptx_render \
 
 (`xvfb-run` is in the `xvfb` package on Debian / Ubuntu.)
 
-### What it does not do yet
+### The figure saved with the tree
 
-It renders from the options above only. The figure you composed in the window — annotation
-columns, clade bands, time axes, tip images and the rest — is saved with a phyloXML tree,
-but `aptx_render` does not apply it yet. If that, or any setting, is what you want from a
-script, say so on the [issue tracker](https://github.com/cmzmasek/forester/issues).
+A phyloXML file saved from the window carries the figure you composed: the layout and its
+orientation, phylogram or cladogram, Color by and Size by, ancestral pies, clade marks,
+annotation columns, the fields in the labels and the Display switches. `aptx_render` applies it as the window does on opening (the layout since 0.11.205;
+before, a figure's circular or unrooted layout came out rectangular). A report line says what
+it applied:
+
+```
+Saved figure: layout unrooted, Color by vipr:Host, 1 clade level (a flag given wins; -nofigure ignores it)
+```
+
+An option you give wins over the figure (`-support` and `-bl` switch values on; they do not
+switch them off). `-nofigure` renders from the documented defaults and your options only — for
+a script whose figure must not change when the file is saved again from the window.
+
+When neither `-color` nor a saved figure chooses a field, `aptx_render` colours the tips by a
+metadata field it picks, as the window does on opening a tree.
 
 ---
 
