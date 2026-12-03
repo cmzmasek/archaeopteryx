@@ -1546,6 +1546,11 @@ The render starts from documented defaults plus your options — **never** from 
 last set in the window, which would make one command draw different figures on different
 machines. Your saved settings are neither read nor changed.
 
+It draws in the font that comes with Archaeopteryx, Source Sans 3, as the window does, not
+in one installed on the machine. Until 0.11.204 it drew in an installed font, so labels
+could differ from one machine to another; a figure rendered again with 0.11.204 or later
+changes font accordingly.
+
 ### It needs a display, even though no window appears
 
 Drawing a tree builds the control panel off-screen. On a desktop that just works; on a
@@ -1594,6 +1599,11 @@ What an embedded viewer leaves to its host:
 - **The JVM.** The File menu has no **Exit**, and a fatal error never ends the JVM.
 - **Saved state.** It neither reads nor writes the standalone application's saved display
   settings, last-used directories, recent files or theme; there is no **Open Recent**.
+
+One thing it adds to your program: **fonts.** The viewer draws trees in the font that comes
+with it, Source Sans 3. Since 0.11.204 it registers that font, with Liberation Sans and Noto
+Sans, in your JVM as soon as `Configuration` is loaded, so the three also appear among the
+fonts your program can use. Your own components keep their fonts.
 
 `end()` closes the viewer at once, without asking about unsaved edits — ask first if you
 want a confirmation — together with the windows it opened (Settings, a report, the clock
