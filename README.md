@@ -1339,9 +1339,11 @@ faint broken-image marker.
 
 **File → Load Alignment (FASTA)…** draws a multiple sequence alignment **beside the tree**:
 each row joins the tip of the same name as a track of coloured residue cells. Saved as
-phyloXML, the tree **embeds the alignment** (on each tip's molecular sequence), and a tree
-that carries aligned sequences shows them when opened. A **Nexus** file with a tree and a
-`CHARACTERS` or `DATA` matrix (MrBayes, PAUP\*, …) opens with its alignment directly —
+phyloXML, the tree **embeds the alignment** (on each tip's molecular sequence). A tree that
+carries aligned sequences **opens without the alignment track** — the tree comes first — and
+offers it one click away (**Sequence Alignment**); saved while the alignment shows, it reopens
+showing it. A **Nexus** file with a tree and a
+`CHARACTERS` or `DATA` matrix (MrBayes, PAUP\*, …) carries its alignment the same way —
 interleaved matrices, `MATCHCHAR` (`.`), `[ ]` comments, and names differing only in case or
 `_` versus space are handled.
 
@@ -1368,7 +1370,7 @@ amino acids), nor do `B`, `X` and `Z`. Kyte & Doolittle (1982) is cited under **
 References**.
 
 The **Sequence Alignment** checkbox (*Display Data*; shown only for a tree with aligned
-sequences, ticked on opening unless the tree's saved figure has it off) is **per tab**; **Settings → Overlays** has it too, with the
+sequences; not ticked on opening unless the tree's saved figure has it on) is **per tab**; **Settings → Overlays** has it too, with the
 **Alignment column width** (remembered). Loading is undoable, and the track renders in
 every export. It is drawn in the rectangular **root-left** layout. Demo: **Alignment next
 to Tree**.
