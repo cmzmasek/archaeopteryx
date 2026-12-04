@@ -279,7 +279,9 @@ Archaeopteryx.js's **Support Dots** are the same mark, sized from the branch wid
 already drawn is really in its way: a tip or clade label over another label (tip names
 first, then clade names, larger clades first; a search hit's label always drawn); a
 **support or branch-length number** over another number, a label, or — in circular and
-unrooted — another branch; **support symbols** once rows are closer than the symbols.
+unrooted — another branch (in the rectangular layout the label is a tip label, and the
+root is at the left: with the root at the top or bottom a number is not checked against
+the tip labels); **support symbols** once rows are closer than the symbols.
 A **Color by** / **Size by** tip dot is never hidden, in any layout. So nothing is
 dropped that could have been read, and a lone zero-length branch keeps its support
 value. Zoom in and marks come back; untick it to draw everything. **Expand**
