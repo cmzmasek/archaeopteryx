@@ -87,6 +87,12 @@ measures the cost of a frame, not how often the window redraws, and never appear
 an exported figure. Use it to tell an expensive tree from a slow machine: switching a
 track off shows at once what it cost.
 
+On screen, a very large rectangular tree shown whole is drawn simplified: once twenty or
+more tips share a pixel row, a subtree thinner than one row is drawn as a single line from
+its root to its deepest tip. Zoom in and every branch is drawn. An exported figure is
+never simplified, nor is the screen while branch widths, support as branch colour or
+**Break Long Branches** are shown; a branch with a colour of its own is always drawn.
+
 ### Run from the jar
 
 With no installer for your platform, or for a single self-contained file, run the jar
