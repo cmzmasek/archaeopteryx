@@ -205,7 +205,8 @@ lower the share, zoom in or widen the window and the label comes back whole.
 
 - The alignment gives way first — it scrolls, so a narrower window shows fewer columns.
   The domain zoom (**d-** / **d+**) trades against it. Clade bands and the legend column
-  are never shaved.
+  are never shaved; the legend column is given up whole where it would leave the tree
+  no room (below).
 - Tip labels first shrink their font; only at the smallest readable size are they
   **shortened with an ellipsis**, and only if that widens the tree by at least 1% (the
   slider's step). No demo tree is shortened at the default share.
@@ -421,7 +422,11 @@ Color* undoes it.
 its top tips and a matrix its headers, so a strip at the right is reserved for it and
 the tree laid out in the rest — the window then shows what **Export as PDF** and
 `aptx_render` draw. A legend dragged elsewhere gives the column back, and the column is
-never taken when it would cost more than 40% of the width. Off: **Settings → Layout →
+not taken when it would cost more than 40% of the width, nor when, beside it and the
+tracks that cannot shrink, the tree could not keep even the smallest **Tree share**:
+the legend then floats over the figure, where it can be dragged. In an export at a
+fixed size whose tip labels are under 11 pt, the legends are drawn at the labels' size
+(in the window a legend is never under 11 pt). Off: **Settings → Layout →
 Legend in Its Own Column**.
 
 **Numeric fields.** A field is numeric only when **every** value is a plain decimal
@@ -585,8 +590,9 @@ Save a tree as **phyloXML** and its figure is stored with it and restored on reo
 - **which labels are drawn**: every Display-panel checkbox
 - the **metadata columns**, with their types and symbol shapes
 - the **clade marks**, with their ranks and label angles
-- **colour by**, **size by**, the **ancestral-state pie** trait, and the metadata fields
-  shown in the labels
+- **colour by**, **size by**, the **ancestral-state pie** trait and the pies' size, and
+  the metadata fields shown in the labels
+- the **gene track**'s anchor, family prefix and gene names
 
 Each tab keeps its own figure. The **×** on a tab asks before discarding unsaved
 changes, like **File → Close Tab**.
@@ -639,7 +645,8 @@ distance from the root.
   name when there is no id), the taxonomy code UniProt's mnemonic search; an accession
   and each cross-reference the database its source names (UniProt; NCBI Protein or
   Nucleotide, chosen by the accession's format; NCBI Gene; InterPro; Pfam; Ensembl; ENA;
-  Pathoplexus; PDB, at RCSB); a domain its Pfam entry (without one, an InterPro search for
+  Pathoplexus; BV-BRC, for a `fig|…` feature id whose source is BV-BRC or PATRIC; PDB, at
+  RCSB); a domain its Pfam entry (without one, an InterPro search for
   its name); a DOI doi.org; a URI or metadata value that is a web address, itself. A
   metadata field named for PDB identifiers (`pdb_ids`, `pdb_id`, `pdb`, `pdb_entry`,
   `pdb_code`, `pdb_accession`, `pdb_structure`, singular or plural, with or without
@@ -915,7 +922,7 @@ reads a file exactly as the window does.
 | --- | --- | --- |
 | `posterior` | Branch support (confidence) | **Confidence Values**; support coloring / symbols |
 | node age `height` / `height_median` / `height_mean` + `height_95%_HPD={lo,hi}` (or `height_range`) | Node age with a 95% HPD interval | **Node Age Bars (HPD)** — on by itself for a dated tree with intervals |
-| discrete / geographic traits (e.g. `location`) with posterior state sets | **Ancestral-state pie charts** | the **"Ancestral pie:"** dropdown (appears when the tree has such a trait) |
+| discrete / geographic traits (e.g. `location`) with posterior state sets | **Ancestral-state pie charts** | the **"Ancestral pie:"** dropdown (appears when the tree has such a trait); their diameter under **Settings → Ancestral pie size** (per tab, saved with the figure; 0 = automatic: 2.5 × the node size, at least 10 px) |
 | FigTree's `!color` — `#RRGGBB` or, as FigTree writes it, a signed integer (`!color=#-8381639`) | In the tree: the **branch color**. In a Nexus `taxlabels` block (`'NewYork_454'[&!color=#-8381639]`): the tip's **label color** | **Use Visual Styles** |
 | any other field (`rate`, `length_*`, custom traits, …) | A metadata field `beast:<key>` | **Color by**, **Size by**, **Metadata Fields** |
 
@@ -1403,6 +1410,61 @@ Z…) are ordinary residues, so a column of them scores *low*. This is **not** t
 amino-acid property score Jalview calls "Conservation" (Livingstone & Barton 1993); these
 measures work on nucleotides too. Definitions and citations: **Help → References**.
 
+## Genome regions (the gene track)
+
+A tree whose tips are genomes can carry a region of each genome, and Archaeopteryx draws
+it beside the tip as a row of gene arrows. Such a tree opens with the track shown; the
+**Genome Regions** checkbox (Display Data) switches it off and on. The checkbox is offered
+only when some tip carries two located genes or more: a gene-family tree whose tips each
+say where their one gene lies is not a tree of genomes.
+
+**What the file holds.** Nothing beyond phyloXML: each gene is a `<sequence>` of its tip
+with a `<location>` written `contig:start-end(strand)` — positions 1-based and inclusive,
+the strand `+` or `-`, split at the last colon, for example `NC_003317.1:1055720-1057636(-)`
+— and its family as an `<annotation ref="namespace:family">`. A located sequence *without*
+a strand is the record of the contig itself and tells the track where the contig ends.
+A location in any other form is left alone. When a tip's genes lie on several contigs, the
+contig with the most genes is drawn.
+
+**How the rows are drawn.**
+
+- Each gene is an arrow pointing along its strand, to scale: one scale for the whole tree,
+  with its own bar under the rows (rectangular, root at the left).
+- **Anchor.** One gene family is the anchor: its gene stands at the same place in every
+  row and points right. A row whose anchor gene is on the minus strand is mirrored, its
+  neighbours with it, so that gene order can be compared across genomes. By default the
+  anchor is the family that occurs exactly once in the most genomes, provided that is at
+  least half of them; a row with no anchor gene, or two, is left-aligned.
+- **Colour.** Families found in two genomes or more take the palette, in the order of
+  their names; a family found in one genome only is grey, and a gene without a family is a
+  lighter grey. The colours are dealt on the whole tree, so they do not change in a subtree.
+- A bar at the end of a row's line marks the end of the contig. Genes that overlap are
+  drawn in two lanes.
+- A row is drawn where its tip's name is drawn: where "Auto-hide Labels" leaves a name
+  out, its row is left out too, and a collapsed clade has no rows.
+
+It is drawn in all five layouts. In the circular and unrooted layouts the rows ride the
+spokes and need radial labels, as the domain architectures do; gene names on the arrows
+and the scale bar are drawn with the root at the left only.
+
+**Reading a gene.** Hover an arrow for its name, product, family, location, length and
+accession. A click opens the gene's entry: the page its accession opens in Display Node
+Data (see "Viewing and editing node data") — the BV-BRC feature page for a `fig|…` id
+whose source is BV-BRC or PATRIC, NCBI for a GenBank or RefSeq accession, UniProt for a
+UniProt one. An accession whose source is missing or unknown opens nothing.
+
+**Settings → Layout → Genome Regions (per tree):**
+
+| Setting | What it does |
+|---|---|
+| **Gene names** | *On the genes* (a symbol is written on an arrow wide enough for it), *In a legend* (the shared families in a legend, each with its commonest product and the number of genomes carrying it), or *None* |
+| **Anchor gene** | *Auto*, any family that occurs once in two genomes or more, or *None* (every row left-aligned) |
+| **Gene families from** | which annotation prefix names the family, when the genes carry more than one (for example `pgfam` and `plfam`); the colours and the anchor follow it |
+| **Gene track width** | *Narrower* / *Wider* |
+
+The anchor, the family prefix and the naming are saved with the figure; Reset to Defaults
+returns them to automatic.
+
 ## Broken (truncated) long branches
 
 **Settings → Layout → Break Long Branches** draws a branch far longer than the rest — a
@@ -1507,13 +1569,14 @@ is refused.
 | `-support` | show confidence / support values |
 | `-bl` | show branch-length values |
 | `-color=<ref>` | colour tips by a metadata field, e.g. `data:host` |
+| `-color=none` | no colouring and no colour legend, whatever the saved figure says |
 | `-nofigure` | ignore the [figure saved with the tree](#the-figure-saved-with-the-tree): documented defaults and these options only |
 | `-help` | the option list |
 
 Without `-phylogram` or `-cladogram`, a tree with branch lengths is drawn as a phylogram.
 `-color` takes a metadata field's reference (`data:host`, `beast:rate`, `beast:region`, …); one the
 tree lacks stops the render with the list of those it has. In a rectangular figure the
-legend always gets its own column at the right.
+legend gets its own column at the right wherever that leaves the tree room.
 
 ### Size and DPI — worth two minutes
 
@@ -1594,7 +1657,8 @@ switch them off). `-nofigure` renders from the documented defaults and your opti
 a script whose figure must not change when the file is saved again from the window.
 
 When neither `-color` nor a saved figure chooses a field, `aptx_render` colours the tips by a
-metadata field it picks, as the window does on opening a tree.
+metadata field it picks, as the window does on opening a tree; `-color=none` draws the
+tree uncoloured.
 
 ---
 
