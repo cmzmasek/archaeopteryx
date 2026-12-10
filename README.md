@@ -386,11 +386,12 @@ with *show all*. Tips with **no value** are counted in a dashed-circle row pinne
 Color* undoes it.
 
 **The legend gets a column of its own** at the right of a root-left tree, so the window
-shows what an export and `aptx_render` draw. It floats over the figure instead (and can be
-dragged) when dragged away, when the column would take more than 40% of the width, or when
-the tree would otherwise lose its smallest **Tree share**. In an export at a fixed size
-whose tip labels are under 11 pt, the legends are drawn at the labels' size. Off:
-**Settings → Layout → Legend in Its Own Column**.
+shows what an export and `aptx_render` draw; a legend dragged away floats where it was put.
+Where the column would take more than 40% of the width, or leave the tree less than its
+smallest **Tree share**, there is none: the legend goes to the empty strip above the tree when
+it fits there (a matrix's column headers leave one), else it floats at its corner. In an
+export at a fixed size whose tip labels are under 11 pt, the legends are drawn at the labels'
+size. Off: **Settings → Layout → Legend in Its Own Column**.
 
 **Numeric fields.** A field is numeric only when **every** value is a plain decimal
 (`12`, `-0.5`, `1e3`); `0x1A` or `Infinity` make it a category. Spellings of one number
@@ -1520,7 +1521,8 @@ is refused.
 Without `-phylogram` or `-cladogram`, a tree with branch lengths is drawn as a phylogram.
 `-color` takes a metadata field's reference (`data:host`, `beast:rate`, `beast:region`, …); one the
 tree lacks stops the render with the list of those it has. In a rectangular figure the
-legend gets its own column at the right wherever that leaves the tree room.
+legend gets its own column at the right wherever that leaves the tree room, and otherwise goes
+above the tree when it fits there.
 
 ### Size and DPI
 
