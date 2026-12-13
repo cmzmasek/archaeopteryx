@@ -387,11 +387,17 @@ Color* undoes it.
 
 **The legend gets a column of its own** at the right of a root-left tree, so the window
 shows what an export and `aptx_render` draw; a legend dragged away floats where it was put.
+Beside clade bars or brackets, which hold the right edge, it starts at the top left instead.
 Where the column would take more than 40% of the width, or leave the tree less than its
-smallest **Tree share**, there is none: the legend goes to the empty strip above the tree when
-it fits there (a matrix's column headers leave one), else it floats at its corner. In an
-export at a fixed size whose tip labels are under 11 pt, the legends are drawn at the labels'
-size. Off: **Settings → Layout → Legend in Its Own Column**.
+smallest **Tree share**, an export at a fixed size first draws the legend smaller (down to
+6 pt, its swatches with it) to keep the column; failing that, it puts the legends in a band
+across the bottom of the page, below the tree, its axis and its name, a long list spread over
+columns (drawn smaller, down to 6 pt, where the band would take more than a third of the
+page). Such an export puts a legend the clade marks sent to the top left in that band too. In
+the window, and where not even that fits, there is no column: the legend goes to the empty
+strip above the tree when it fits there (a matrix's column headers leave one), else it floats
+at its corner. In an export at a fixed size whose tip labels are under 11 pt, the legends are
+drawn at the labels' size. Off: **Settings → Layout → Legend in Its Own Column**.
 
 **Numeric fields.** A field is numeric only when **every** value is a plain decimal
 (`12`, `-0.5`, `1e3`); `0x1A` or `Infinity` make it a category. Spellings of one number
@@ -591,7 +597,7 @@ on every machine. A figure exported while **Auto-hide Labels** hid marks says so
 
 | setting | what it does |
 | --- | --- |
-| **Export at a fixed figure size** | lays the whole tree out to fill an exact width × height, in mm, inches or pixels (presets: single column, 85 mm; double column, 170 mm), at a set DPI for raster files |
+| **Export at a fixed figure size** | lays the whole tree out to fill an exact width × height, in mm, inches or pixels (presets: single column, 85 mm; double column, 170 mm), at a set DPI for raster files; at the bottom of a root-left tree its name gets a band of its own, and legends without a column one below it |
 | **Raster export scale** | without a fixed size, renders PNG / JPG / TIFF at 1–8 × the window's size |
 | **Limit to Visible ('Screenshot')** | PNG and JPG of the visible part only |
 | **White Image Background** | exports in the light theme, whatever the window's theme |
@@ -1521,8 +1527,9 @@ is refused.
 Without `-phylogram` or `-cladogram`, a tree with branch lengths is drawn as a phylogram.
 `-color` takes a metadata field's reference (`data:host`, `beast:rate`, `beast:region`, …); one the
 tree lacks stops the render with the list of those it has. In a rectangular figure the
-legend gets its own column at the right wherever that leaves the tree room, and otherwise goes
-above the tree when it fits there.
+legend gets its own column at the right wherever that leaves the tree room (on a small page
+drawn smaller, down to 6 pt, to keep it), and otherwise goes to a band across the bottom of
+the page, below the tree — or, where not even that fits, above the tree when it fits there.
 
 ### Size and DPI
 
@@ -1530,6 +1537,8 @@ above the tree when it fits there.
 170 mm page at 150 or 600 dpi. Prefer `mm` or `in` — with them the size sets the page and
 `-dpi` the pixels of a raster file (vector output ignores it); with `px`, `-dpi` decides the
 page, and `-size=1000x1000px -dpi=300` is a page 3.3 inches across on which labels collide.
+`aptx_render` adds a note when a pixel size makes a page smaller than the default figure;
+`-dpi=72` lays a pixel size out like a window of that size.
 Journal columns: `-size=85x110mm` single, `-size=170x120mm` double. A tree too dense for
 its size has labels hidden rather than overlapped, and `aptx_render` says so — a larger
 `-size` is the fix.
