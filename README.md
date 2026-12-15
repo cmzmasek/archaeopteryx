@@ -206,9 +206,16 @@ circular, of the fan spread in unrooted — where it also decides where a tip la
 for its share is cut with an ellipsis (lower the share, zoom in or widen the window to see
 it whole). The alignment gives way first (it scrolls; **d-** / **d+** trade the domain
 track against it); tip labels shrink their font, and are shortened with an ellipsis only at
-the smallest readable size; clade bands and the legend column are never shaved. The share
-is a target: a tree crowded by tracks may get less, never nothing. With nothing competing,
-the slider greys out and says **(no effect)**.
+the smallest readable size; clade bands and the legend column are never shaved. In an export
+at a fixed size, colour-strip, heat-map, matrix and symbol columns give way too: where at
+their own widths they would leave the tree less than its share they are drawn narrower, all
+alike, but never so narrow that their names, drawn smaller to fit (down to 6 pt), would run
+into each other; bars, stacked bars, pies and text keep their widths. In a circular export
+at a fixed size the tip labels are drawn smaller (down to 6 pt) before they are cut, and the
+annotation rings narrow to leave the tree its share of the radius — thinner than their names
+need where they must, and then without names. The share is a target: a tree crowded by
+tracks may get less, with many columns even nothing. With nothing competing, the slider
+greys out and says **(no effect)**.
 
 **Phylogram / cladogram.** Three buttons, each drawn with its tip labels, because that
 is where the difference shows:
@@ -274,7 +281,9 @@ already drawn is in its way: a tip or clade label over another label (tip names 
 then clade names, larger clades first; a search hit's label is always drawn); a support or
 branch-length number over another number or a label, and in circular and unrooted over a
 branch (in rectangular layouts a number is checked against the tip labels with the root at
-the left only); support symbols once rows are closer than the symbols. A **Color by** /
+the left only); in rectangular layouts, an internal node's name (unless placed right of the
+node) or a clade bar's or bracket's name over another of its kind (nearer the root first, in a
+bar or bracket column the larger clade first); support symbols once rows are closer than the symbols. A **Color by** /
 **Size by** tip dot is never hidden. Zoom in and marks come back; untick it to draw
 everything, or **Expand** before an export (an export with hidden marks says so).
 
@@ -393,7 +402,9 @@ smallest **Tree share**, an export at a fixed size first draws the legend smalle
 6 pt, its swatches with it) to keep the column; failing that, it puts the legends in a band
 across the bottom of the page, below the tree, its axis and its name, a long list spread over
 columns (drawn smaller, down to 6 pt, where the band would take more than a third of the
-page). Such an export puts a legend the clade marks sent to the top left in that band too. In
+page; where not even 6 pt fits a third, the band may take up to half of it rather than the
+legends lie over the tree). Such an export puts a legend the clade marks sent to the top left
+in that band too. In
 the window, and where not even that fits, there is no column: the legend goes to the empty
 strip above the tree when it fits there (a matrix's column headers leave one), else it floats
 at its corner. In an export at a fixed size whose tip labels are under 11 pt, the legends are
@@ -597,7 +608,7 @@ on every machine. A figure exported while **Auto-hide Labels** hid marks says so
 
 | setting | what it does |
 | --- | --- |
-| **Export at a fixed figure size** | lays the whole tree out to fill an exact width × height, in mm, inches or pixels (presets: single column, 85 mm; double column, 170 mm), at a set DPI for raster files; at the bottom of a root-left tree its name gets a band of its own, and legends without a column one below it |
+| **Export at a fixed figure size** | lays the whole tree out to fill an exact width × height, in mm, inches or pixels (presets: single column, 85 mm; double column, 170 mm), at a set DPI for raster files; the tip labels start from the font size you set, whatever the window's size or what was exported before, and shrink only as far as the page needs: for the width, and in the rectangular layouts for the rows too, so that every tip keeps its label where 6 pt can do it; there the domain track takes at most a quarter of the page; names that still do not fit are cut with an ellipsis; at the bottom of a root-left tree its name gets a band of its own, and legends without a column one below it |
 | **Raster export scale** | without a fixed size, renders PNG / JPG / TIFF at 1–8 × the window's size |
 | **Limit to Visible ('Screenshot')** | PNG and JPG of the visible part only |
 | **White Image Background** | exports in the light theme, whatever the window's theme |
@@ -1182,7 +1193,9 @@ The legend has a block per rank that needs a key (bars, and boxes named in the l
 click a row to recolour that taxon. It belongs to whichever of the clade marks and
 **Tools → Colorize Subtrees via Taxonomic Rank** you applied last. Both have their own
 colours, except that a taxon **Color by** also shows wears its Color-by colour; colorized
-subtrees keep the branch colours they were given.
+subtrees keep the branch colours they were given. Where this legend would only repeat the
+**Color by** legend — one rank, the same taxa in the same colours and counts — it is not
+drawn: the one legend keys both, and recolouring a row there recolours the marks too.
 
 **Named beside each box** draws the names instead of a legend where they fit without
 touching another; a name that cannot be placed is left out (unrooted first moves it
@@ -1540,8 +1553,8 @@ page, and `-size=1000x1000px -dpi=300` is a page 3.3 inches across on which labe
 `aptx_render` adds a note when a pixel size makes a page smaller than the default figure;
 `-dpi=72` lays a pixel size out like a window of that size.
 Journal columns: `-size=85x110mm` single, `-size=170x120mm` double. A tree too dense for
-its size has labels hidden rather than overlapped, and `aptx_render` says so — a larger
-`-size` is the fix.
+its size has its labels drawn smaller, down to 6 pt, and past that hidden rather than
+overlapped, and `aptx_render` says so — a larger `-size` is the fix.
 
 ### Examples
 
