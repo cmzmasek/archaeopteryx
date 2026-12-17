@@ -176,6 +176,17 @@ reference. **Help → Keyboard Shortcuts** lists the keys.
 **Theme.** The **sun / moon** button switches light and dark themes, showing the theme
 it will switch *to*. The canvas follows, and the choice is remembered.
 
+**More room for the tree.** The **«** beside it hides the control panel; a thin strip with
+**»** stays and brings it back, as do **View → Hide / Show Control Panel** and `⌘B`
+(`Ctrl+B`). **View → Full Screen** (`⌃⌘F` on macOS, `F11` elsewhere) shows only the tree,
+without title bar, menus, tabs or panel; **Esc** leaves. (On a Mac with a camera notch
+the strip beside the camera stays black.) The keys, the node menu and the
+dialogs work as usual there; opening a window of its own (a node window, a report) leaves
+full screen first. A tree seen whole is fitted to the new room, a zoomed one keeps its zoom.
+Neither is remembered for the next start, and **Reset to Defaults** shows the panel again.
+(On macOS full screen needs the app or `java -jar`; started in another way, the entry is
+greyed and says why.)
+
 **Display Data** (checkboxes, most offered only when the tree has that data) chooses what
 a node's label says — **Node Name**, **Taxonomy** code, scientific name, common name and
 rank, **Seq** name, gene name, symbol and accession, **Metadata** — and what is drawn:
@@ -266,6 +277,13 @@ its tips share ("Cow · 12 tips"), else their shared name prefix — with the ti
 search hit inside outlines the wedge, adds `[found/total]` and keeps it bright under **Dim
 Non-Matches**; all tips hit fills it and bolds the label.
 
+**Collapsing a clade changes the drawing, not the numbers.** Legend counts, colours and row
+order, gradient and size ranges, heat-map scales, and the alignment's conservation and
+consensus are over all the tips of the tree shown, those in collapsed clades too. A legend
+row whose value only collapsed tips carry stays in its place with its full count, drawn
+**greyed**; hover it and it says *only in collapsed clades*; a click still sets its colour.
+A **subtree view** is different: there the numbers are that subtree's own.
+
 **Support dots** (*Settings → Fonts, Nodes and Branches → Show support as*) put one
 filled dot, in the branch's colour, on the middle of every branch whose support is at or
 above the **Support threshold** — 0.95 of the tree's own scale by default, so ≥ 95%
@@ -291,7 +309,9 @@ everything, or **Expand** before an export (an export with hidden marks says so)
 for that node, titled with its name: show its data; switch to its subtree; collapse,
 swap or ladderize; colorize; re-root; select; open its sequence, PDB or taxonomy entry; and,
 below a separator, everything that changes the tree: edit its data or style; cut, copy,
-paste, add; delete. Each entry acts once; nothing is remembered. An entry that does not apply here is greyed,
+paste, add; delete. On the root of a **subtree view** it also lists the ways back: **Return to
+Whole Tree** and, where that leads to another view, **Move Up One Level**. Each entry acts
+once; nothing is remembered. An entry that does not apply here is greyed,
 never hidden, with the reason as its tooltip where there is one (**Root/Reroot**, **Open PDB**, **Open Taxonomy DB**, the entries
 the unrooted layout cannot offer). A **shift-click** on a node, a branch or a collapsed
 wedge selects or deselects it instead (a branch or a wedge: the tips of its clade).
@@ -425,11 +445,12 @@ search, exports and the node window keep them verbatim. Taxonomy and sequence fi
 never grouped.
 
 **Colors are stable.** A value keeps its color through subtrees, collapses and deletions
-— the legend follows what is on screen, nothing recolors. A subtree never changes the
-offered fields or the chosen one, and edits or undo keep your field while any tip
-carries it. (A gradient always spans the visible range.) Switching the palette
+— nothing recolors. A subtree never changes the offered fields or the chosen one, and
+edits or undo keep your field while any tip carries it. (A gradient spans the range of the
+tree or subtree shown; collapsing a clade does not change it.) Switching the palette
 (**Settings → Labels & Colors**: Default or Colorblind-friendly) or **Reset to Defaults**
-reassigns colors.
+reassigns colors. The values of a color-strip or symbol column and the states of the
+ancestral-state pies keep their colors in the same way; those use one fixed palette.
 
 **Size by** scales each tip symbol by a numeric field, so one symbol can encode two
 fields.
@@ -518,7 +539,9 @@ as rings, in circular.
 | **Manual** | where you put them |
 
 Only matrix columns move, and only among matrix places. A blank cell (*not assessed*)
-never counts as 0. Hover a cell to read the tip, the column and the number (see
+never counts as 0. In a **subtree view** only the columns its tips carry are drawn, and the matrix
+is scaled and clustered over its tips (its own dendrogram); **Same as Table** keeps the
+table's order, and the whole tree keeps every column. Hover a cell to read the tip, the column and the number (see
 [Hovering a cell](#viewing-and-editing-node-data)).
 
 **The clustered orders draw their tree** above the column names, each merge at its
@@ -1196,10 +1219,27 @@ colours, except that a taxon **Color by** also shows wears its Color-by colour; 
 subtrees keep the branch colours they were given. Where this legend would only repeat the
 **Color by** legend — one rank, the same taxa in the same colours and counts — it is not
 drawn: the one legend keys both, and recolouring a row there recolours the marks too.
+In a **subtree view** the legend lists only the taxa of that subtree's tips, counted there,
+in the colours they have on the whole tree; a subtree none of whose tips is placed shows no
+such legend. Collapsing a clade changes no count in it; a taxon only collapsed tips are
+placed at is greyed.
+
+Around a **collapsed clade** a mark covers the rows on screen: the wedge's row counts for
+every clade that holds the wedge whole, or is the wedge. A clade that is only a part of a
+larger wedge has no mark until the wedge is opened; the legend still lists and counts it.
+The wedge's row in the metadata columns and in the alignment is empty.
 
 **Named beside each box** draws the names instead of a legend where they fit without
 touching another; a name that cannot be placed is left out (unrooted first moves it
 outward along its spoke).
+
+**The names** beside bars, brackets and boxes are two points larger than the tip labels, and
+at least 11 pt in the window (in an export at a fixed size there is no such minimum). A name
+is drawn only where its clade has room for that size — the height of its bar, the width of
+its arc or wedge; with the root at top or bottom a box needs the name's whole width — and,
+around a circle, only where it does not run off the window or page. **Point at a bar, a
+bracket or its square** and a card names the clade, its rank and its number of tips; a shaded
+box does so when its name is left out.
 
 ### Where it works
 
@@ -1367,9 +1407,10 @@ to Tree**.
 
 A band under the alignment shows each column's conservation, with its **consensus
 residue** (most common non-gap residue) beneath once columns are wide enough; off under
-**Settings → Overlays → Conservation track**. It is scored over the tips **currently
-displayed** — entering a sub-tree or collapsing a clade re-scores it — so it labels itself
-with its measure and count (`Consensus identity (n = 6)`), in exports too.
+**Settings → Overlays → Conservation track**. It is scored over all the
+tips of the tree shown: entering a sub-tree re-scores it, collapsing a clade does not. It
+labels itself with its measure and count, in exports too: `Consensus identity (n = 6)`, or
+`Consensus identity (n = 6, 3 in collapsed clades)`.
 
 **Settings → Overlays → Conservation measure**:
 
