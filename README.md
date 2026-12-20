@@ -215,8 +215,8 @@ the rest. The **Tree share** slider (under *Node size*) sets it from 25% to 80% 
 default, remembered): of the width in rectangular layouts, of the tip-ring radius in
 circular, of the fan spread in unrooted — where it also decides where a tip label too long
 for its share is cut with an ellipsis (lower the share, zoom in or widen the window to see
-it whole). The alignment gives way first (it scrolls; **d-** / **d+** trade the domain
-track against it); tip labels shrink their font, and are shortened with an ellipsis only at
+it whole). The alignment gives way first (it scrolls; the two domain-width buttons, a
+domain bar drawn wider or narrower, trade the domain track against it); tip labels shrink their font, and are shortened with an ellipsis only at
 the smallest readable size; clade bands and the legend column are never shaved. In an export
 at a fixed size, colour-strip, heat-map, matrix and symbol columns give way too: where at
 their own widths they would leave the tree less than its share they are drawn narrower, all
@@ -269,6 +269,17 @@ fit-to-width becomes the **node-label direction** toggle — along the spoke (th
 default, where ring neighbours never meet) or flat — showing the state it switches
 *to*; expand is greyed. A button that cannot act right now fades rather than vanishing,
 so the row never changes shape.
+
+**Wheel, trackpad and smooth steps.** The mouse wheel zooms; with `Shift` it zooms along
+one axis in rectangular layouts and rotates in circular and unrooted. A device that
+reports part of a notch (a trackpad, a free-spinning wheel) zooms or rotates by that
+part, and on a Mac a two-finger pinch on the trackpad zooms. A wheel notch, a zoom or
+rotate button and `A` / `S` are shown as a short glide of about a tenth of a second
+that ends exactly where the single step would; a button held down glides on until it is
+let go. The glide is left out for a tree shown with more than 20,000 tips, and for half
+a minute once the tree draws too slowly for it (judged apart for zooms and rotations,
+and anew in another layout or sub-tree); the step is then taken at once, as are the
+steps of the arrow and `+` / `−` keys.
 
 **Collapsed clades** are drawn as a **wedge** from the node to its nearest and farthest
 tips (at most two and a half rows tall), filled in the colour most of its tips wear under
@@ -747,8 +758,22 @@ switches all three hovers off.
 ## Re-rooting
 
 Re-root with **Root/Reroot** in a node's menu (click the node), or with **Tools →
-Midpoint-Root** or **Tools → MAD-Root** (**Analysis → GSDIR** chooses a root too). Each is
-undoable and adds a sentence to the description.
+Midpoint-Root**, **Tools → MAD-Root** or **Tools → Best Clock Root** (**Analysis → GSDIR**
+chooses a root too). Each is undoable and adds a sentence to the description.
+
+**Best Clock Root** puts the root where the [clock plot](#clock-plot)'s line fits best:
+the place with the least sum of squared residuals of the plot's own regression (tip date
+against divergence from the root, tips only). Only a root at which divergence *grows*
+with time counts. Each branch answers with the point on it where its line fits best, and
+is passed over when the line does not rise there; so the root chosen can fit a little
+worse than a root at which every tip is equally far away — that one has a rate of zero
+and no clock at all. It is offered on a divergence tree whose tips are dated and whose
+ancestors are not (greyed otherwise, with the reason), not in a subtree view. Three
+answers change nothing: the root is already the best one; no branch's best fit rises;
+the tree has negative branch lengths, no branch with a length, or a single branch above
+its first split. A collapsed clade the new root falls inside is opened. The description
+records the rate and R² found. Demos:
+`best-clock-root.xml` and its twin `best-clock-root-none.xml` (no clock root).
 
 **Trees that cannot be re-rooted** — the controls grey out, with the reason as tooltip:
 
@@ -778,8 +803,8 @@ declares nothing. Demos:
 
 **Edit → Undo** (⌘Z / Ctrl+Z) and **Redo** step through the current tab's tree edits, 25
 deep, each item naming its operation (*Undo Collapse Clade*). Undo snapshots the whole
-tree before each change, so it covers everything alike: rerooting (midpoint and MAD
-too), ladderizing and ordering, swapping and deleting nodes or subtrees, cut and paste,
+tree before each change, so it covers everything alike: rerooting (midpoint, MAD and the
+best clock root too), ladderizing and ordering, swapping and deleting nodes or subtrees, cut and paste,
 node-data and tree-property edits, node styles and branch colours, collapsing, and every
 data tool that writes into the tree — fetch, infer ancestor taxonomies, extract data or
 dates from labels, import metadata, import GTDB taxonomy, load alignment, write clade taxa.
