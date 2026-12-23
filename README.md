@@ -35,7 +35,7 @@ alignments, genome regions, calendar and geologic time axes, and WYSIWYG vector
 - **Reads what you have** — Newick, NHX, Nexus, phyloXML, Nextstrain / Auspice JSON
   and Nexus, tip-dated labels, and BEAST, MrBayes and TreeTime annotations.
 
-**File → Demo Trees** has a pre-configured example of each.
+**File → Demo Trees** opens pre-configured examples.
 
 ---
 
@@ -45,8 +45,8 @@ Download the installer for your platform from
 **<https://github.com/cmzmasek/archaeopteryx/releases/latest>**. Each bundles its own
 Java 21 runtime — nothing else to install.
 
-> The apps are not code-signed or notarized yet, so each platform shows a
-> first-launch security prompt (steps below). Getting past it once is enough.
+> The apps are not code-signed, so each platform shows a security prompt on first
+> launch (steps below); getting past it once is enough.
 
 ### macOS
 
@@ -58,7 +58,7 @@ and choose **Open**, then **Open** again; after that, launch it normally.
 
 ### Windows
 
-Run `Archaeopteryx-<version>.msi` (it adds a Start-menu entry, optionally a desktop
+Run `Archaeopteryx-<version>.msi` (it adds a Start-menu entry and a desktop
 shortcut, and lets you choose the folder). If SmartScreen warns, click **More info →
 Run anyway**.
 
@@ -72,19 +72,16 @@ sudo apt install ./archaeopteryx_<version>_amd64.deb
 
 ### Staying up to date
 
-**Archaeopteryx has no server, and never will.** It does not phone home and collects
-nothing. **Settings → Application → Check for Updates at Launch** (off unless you turn
-it on) reads the public releases page of its repository once, after starting; if a
-newer version exists, the **Help** menu gains a first line, *New version available:
-x.y.z*, linking to it. No network or a failed check: nothing happens. Nothing about
-you, your trees or your machine is sent — the request is a plain read of
-<https://github.com/cmzmasek/archaeopteryx/releases>.
+**Archaeopteryx has no server, and never will**; it sends and collects nothing.
+**Settings → Application → Check for Updates at Launch** (off by default) reads the
+public record of the latest release of its repository on GitHub once, after starting;
+if a newer version exists, the **Help** menu gains a first line, *New version available:
+x.y.z*, linking to it. A failed check is silent.
 
 ### If a tree feels slow to draw
 
 **Settings → Application → Diagnostics → Show paint-time / FPS counter** shows, top right,
-how long the last frames took to paint (never in an export): switching a track off shows
-at once what it cost. On screen, a very large rectangular tree shown whole is drawn
+how long the last frames took to paint (never in an export). On screen, a very large rectangular tree shown whole is drawn
 simplified — once twenty or more tips share a pixel row, a subtree thinner than a row is
 one line from its root to its deepest tip; zoom in and every branch is drawn. Exports are
 never simplified, nor is the screen while branch widths, support as branch colour or
@@ -115,24 +112,21 @@ java -Xmx4g -jar forester.jar big.xml  # more memory for a very large tree
 
 - **Color Tips by Metadata** — colored by a categorical metadata field
 - **Metadata Columns** — tip-aligned color strips and a numeric heat map
+- **Metadata in Labels** — six metadata fields per tip: two in the label, four as
+  columns
 - **Symbol Columns** — tip-aligned marks: a present value filled, an explicit
   "no"/absent value hollow, a missing value nothing; a categorical field in distinct
   colors; the glyph (circle / square / diamond / triangle) chosen per column
-- **Metadata in Labels** — six metadata fields per tip: two in the label, four as
-  columns. One field, one role
 - **Stacked Bar Columns** — ten microbiome samples with three read counts
   (*Firmicutes*, *Bacteroidetes*, *Proteobacteria*) as one segmented bar per tip: its
   length the total, its segments the composition. **Normalize stacked bars to 100%**
   (**Tools → Metadata Fields…**) compares composition alone
 - **Pie Columns** — the same samples as one pie per tip
 - **Pangenome Presence/Absence (Clustergram)** — 100 strains × 40 genes, a table of
-  presence certainty (0–4; blank = not assessed) shown as a clustergram. Set **View →
-  Order Matrix Columns → Same as Table** and the gene classes read as bands (see
+  presence certainty (0–4; blank = not assessed) shown as a clustergram (see
   [A heat-map matrix and its column order](#a-heat-map-matrix-and-its-column-order))
 - **Sparse Accessory Genome (Two Clustered Orders)** — 50 strains × 18 genes whose
-  eight rare genes share no strain. **Clustered (co-occurrence)** clumps them, as
-  Euclidean distance counts shared absence as agreement; **Clustered (ignoring shared
-  absence)** puts each prophage beside its lineage's capsule locus
+  eight rare genes share no strain: the case for **Clustered (ignoring shared absence)**
 - **Protein Domain Architectures** — domains drawn to scale as rounded, colored boxes,
   labelled on the boxes or in a draggable, E-value-aware legend (**Settings → Layout →
   Domain labels**); in circular and unrooted views they ride each tip's spoke. A domain
@@ -157,9 +151,9 @@ java -Xmx4g -jar forester.jar big.xml  # more memory for a very large tree
 - **Filoviridae (Ebola & Marburg) — real data** — colored by species, with host /
   country / year metadata and per-protein accessions
 - **Dinosaur Time Tree (Geologic Axis)** — archosaurs, *Archaeopteryx* included
-- **Late Cretaceous Dinosaurs (Geologic Stages)** — narrow enough that the axis bands the *stages*
 - **Lagomorph Time Tree (Geologic Axis)** — 18 living rabbits, hares and pikas back to the Eocene
 - **Ammonite Time Tree (Fossil Ranges)** — an all-extinct clade with FAD/LAD range bars
+- **Late Cretaceous Dinosaurs (Geologic Stages)** — narrow enough that the axis bands the *stages*
 - **Tree of Life (Deep Time)** — back to LUCA (~3.8 Ga)
 - **Tanglegram (Cophylogeny)** — gophers and their lice, side by side
 
@@ -167,31 +161,27 @@ java -Xmx4g -jar forester.jar big.xml  # more memory for a very large tree
 
 ## Display controls
 
-Every button in the **control panel** on the left is a drawn icon — one click each, no
-dialog. **Help → Control Panel Cheat Sheet** lists every control currently on screen
-beside its icon and tooltip; it is built from the panel itself, so it cannot fall out
-of step, and shows only what *this* tree has. **Save as PNG…** prints it as a one-page
-reference. **Help → Keyboard Shortcuts** lists the keys.
+Most buttons in the **control panel** on the left are drawn icons — one click each, no
+dialog. **Help → Control Panel Cheat Sheet** lists every control now on screen with its
+icon and tooltip (**Save as PNG…** for a one-page reference). **Help → Keyboard Shortcuts** lists the keys.
 
 **Theme.** The **sun / moon** button switches light and dark themes, showing the theme
 it will switch *to*. The canvas follows, and the choice is remembered.
 
-**More room for the tree.** The **«** beside it hides the control panel; a thin strip with
-**»** stays and brings it back, as do **View → Hide / Show Control Panel** and `⌘B`
-(`Ctrl+B`). **View → Full Screen** (`⌃⌘F` on macOS, `F11` elsewhere) shows only the tree,
-without title bar, menus, tabs or panel; **Esc** leaves. (On a Mac with a camera notch
-the strip beside the camera stays black.) The keys, the node menu and the
-dialogs work as usual there; opening a window of its own (a node window, a report) leaves
-full screen first. A tree seen whole is fitted to the new room, a zoomed one keeps its zoom.
-Neither is remembered for the next start, and **Reset to Defaults** shows the panel again.
-(On macOS full screen needs the app or `java -jar`; started in another way, the entry is
-greyed and says why.)
+**More room for the tree.** The **«** beside it hides the control panel; **»** on the strip
+that stays, **View → Hide / Show Control Panel** or `⌘B` (`Ctrl+B`) brings it back.
+**View → Full Screen** (`⌃⌘F` on macOS, `F11` elsewhere; **Esc** leaves) shows only the tree;
+keys, the node menu and dialogs work as usual, and opening a window of its own (a node
+window, a report) leaves full screen first. A tree seen whole is refitted, a zoomed one
+keeps its zoom. Neither state is remembered for the next start, and **Reset to Defaults**
+shows the panel again. On macOS full screen needs the app or `java -jar`; otherwise the
+entry is greyed and says why.
 
 **Display Data** (checkboxes, most offered only when the tree has that data) chooses what
 a node's label says — **Node Name**, **Taxonomy** code, scientific name, common name and
 rank, **Seq** name, gene name, symbol and accession, **Metadata** — and what is drawn:
-**Confidence Values**, **Branch Length Values**, **Node Events**, **Domain
-Architectures**, **Sequence Alignment**, **Genome Regions**. **Show Internal / External
+**Confidence Values**, **Branch Length Values**, **Branch Events**, **Node Events**,
+**Domain Architectures**, **Sequence Alignment**, **Genome Regions**. **Show Internal / External
 Data** switch the internal and the tip labels; **Visual Styles/Branch Colors** and
 **Branch Widths** apply the styles a file carries; **Rollover** gives the hover cards.
 
@@ -205,9 +195,8 @@ Data** switch the internal and the tip labels; **Visual Styles/Branch Colors** a
 | open ring with spokes | **circular** |
 | free-form star | **unrooted** |
 
-Any layout is one click from any other, and all five are first-class: annotation
-columns, clade bands, time axes, HPD and range bars, tip images and vector export work
-in each.
+Any layout is one click from any other. Clade marks, HPD and range bars, tip images and
+vector export work in all five; metadata columns and time axes in all but unrooted.
 
 **Tree share.** Tip labels, the domain track, the alignment, metadata columns and the
 legend column compete for the width; the tree takes its share **first** and they divide
@@ -216,8 +205,8 @@ default, remembered): of the width in rectangular layouts, of the tip-ring radiu
 circular, of the fan spread in unrooted — where it also decides where a tip label too long
 for its share is cut with an ellipsis (lower the share, zoom in or widen the window to see
 it whole). The alignment gives way first (it scrolls; the two domain-width buttons, a
-domain bar drawn wider or narrower, trade the domain track against it); tip labels shrink their font, and are shortened with an ellipsis only at
-the smallest readable size; clade bands and the legend column are never shaved. In an export
+domain bar drawn wider or narrower, trade the domain track against it); tip labels shrink
+their font, and are shortened with an ellipsis only at the smallest readable size; clade bands and the legend column are never shaved. In an export
 at a fixed size, colour-strip, heat-map, matrix and symbol columns give way too: where at
 their own widths they would leave the tree less than its share they are drawn narrower, all
 alike, but never so narrow that their names, drawn smaller to fit (down to 6 pt), would run
@@ -228,8 +217,7 @@ need where they must, and then without names. The share is a target: a tree crow
 tracks may get less, with many columns even nothing. With nothing competing, the slider
 greys out and says **(no effect)**.
 
-**Phylogram / cladogram.** Three buttons, each drawn with its tip labels, because that
-is where the difference shows:
+**Phylogram / cladogram.** Three buttons:
 
 | button | what it draws |
 | --- | --- |
@@ -237,10 +225,9 @@ is where the difference shows:
 | ragged branches, labels in a column | **aligned phylogram** — the same, labels carried to a common column |
 | flush branches, labels in a column | **cladogram** — topology only, all tips flush |
 
-Each radial layout draws only one phylogram and greys the other: **unrooted** has no
-column to align to, so the aligned phylogram is greyed; **circular** always carries its
-labels to the outer ring on dotted leaders, so the *plain* phylogram is greyed. Your
-choice is kept per tab and returns in a rectangular layout. A tree without branch lengths
+**Unrooted** greys the aligned phylogram (no column to align to); **circular** greys the
+plain one (labels always go to the outer ring). Your choice is kept per tab and returns in
+a rectangular layout. A tree without branch lengths
 can only be a cladogram.
 
 **Rectangular style** (**Settings → Layout → Rectangular style**): **Square** (the
@@ -263,23 +250,20 @@ layout.
 | triangle with tip lines | **uncollapse all** (`Alt+U`) |
 
 The buttons follow the layout. **Root at top / bottom:** fit-to-width becomes
-*fit to height*, and the expand glyph turns. **Circular and unrooted:** **X− / X+**
+*fit to height*, and the expand glyph turns. **Circular and unrooted:** **Y+ / Y−**
+become **+ / −** (one zoom), **X− / X+**
 become **rotate counter-clockwise / clockwise** (also `A` / `S`, or `Shift`+wheel);
 fit-to-width becomes the **node-label direction** toggle — along the spoke (the
 default, where ring neighbours never meet) or flat — showing the state it switches
-*to*; expand is greyed. A button that cannot act right now fades rather than vanishing,
-so the row never changes shape.
+*to*; expand is greyed. A button that cannot act is greyed.
 
 **Wheel, trackpad and smooth steps.** The mouse wheel zooms; with `Shift` it zooms along
-one axis in rectangular layouts and rotates in circular and unrooted. A device that
-reports part of a notch (a trackpad, a free-spinning wheel) zooms or rotates by that
-part, and on a Mac a two-finger pinch on the trackpad zooms. A wheel notch, a zoom or
-rotate button and `A` / `S` are shown as a short glide of about a tenth of a second
-that ends exactly where the single step would; a button held down glides on until it is
-let go. The glide is left out for a tree shown with more than 20,000 tips, and for half
-a minute once the tree draws too slowly for it (judged apart for zooms and rotations,
-and anew in another layout or sub-tree); the step is then taken at once, as are the
-steps of the arrow and `+` / `−` keys.
+one axis in rectangular layouts and rotates in circular and unrooted. A trackpad or a
+free-spinning wheel zooms or rotates by the part of a notch it reports, and on a Mac a
+two-finger pinch zooms. A wheel notch, a zoom or rotate button and `A` / `S` glide for
+about a tenth of a second; a button held down glides on until it is let go. The glide is
+left out above 20,000 tips, and for half a minute once the tree draws too slowly for it;
+the arrow and `+` / `−` keys always step at once.
 
 **Collapsed clades** are drawn as a **wedge** from the node to its nearest and farthest
 tips (at most two and a half rows tall), filled in the colour most of its tips wear under
@@ -306,32 +290,35 @@ does not apply) and **branch color** (weak support fades toward the background).
 tree's support scale.
 
 **Auto-hide Labels** (*Display Data*, on by default) hides a mark only where something
-already drawn is in its way: a tip or clade label over another label (tip names first,
-then clade names, larger clades first; a search hit's label is always drawn); a support or
-branch-length number over another number or a label, and in circular and unrooted over a
-branch (in rectangular layouts a number is checked against the tip labels with the root at
-the left only); in rectangular layouts, an internal node's name (unless placed right of the
-node) or a clade bar's or bracket's name over another of its kind (nearer the root first, in a
-bar or bracket column the larger clade first); support symbols once rows are closer than the symbols. A **Color by** /
-**Size by** tip dot is never hidden. Zoom in and marks come back; untick it to draw
-everything, or **Expand** before an export (an export with hidden marks says so).
+already drawn is in its way:
+
+- tip and clade labels: tip names first, then clade names, larger clades first; a search
+  hit's label is always drawn;
+- support and branch-length numbers: over another number or a label (in rectangular
+  layouts against the tip labels with the root at the left only); in circular and unrooted
+  also over a branch;
+- branch events: over a label, a number or another branch's events;
+- in rectangular layouts, an internal node's name (unless placed right of the node) and a
+  clade bar's or bracket's name: over another of its kind, the one nearer the root or the
+  larger clade kept;
+- support symbols, once rows are closer than the symbols.
+
+A **Color by** / **Size by** tip dot is never hidden. Zoom in and marks come back; untick
+it to draw everything, or **Expand** before an export (an export with hidden marks says so).
 
 **The node menu.** A click on a node — left, right or ctrl-click alike — opens a menu
 for that node, titled with its name: show its data; switch to its subtree; collapse,
 swap or ladderize; colorize; re-root; select; open its sequence, PDB or taxonomy entry; and,
-below a separator, everything that changes the tree: edit its data or style; cut, copy,
+last, everything that changes the tree: edit its data or style; cut, copy,
 paste, add; delete. On the root of a **subtree view** it also lists the ways back: **Return to
-Whole Tree** and, where that leads to another view, **Move Up One Level**. Each entry acts
-once; nothing is remembered. An entry that does not apply here is greyed,
-never hidden, with the reason as its tooltip where there is one (**Root/Reroot**, **Open PDB**, **Open Taxonomy DB**, the entries
-the unrooted layout cannot offer). A **shift-click** on a node, a branch or a collapsed
+Whole Tree** and, where that leads to another view, **Move Up One Level**. An entry that does not apply is greyed, with the reason as its
+tooltip where there is one. A **shift-click** on a node, a branch or a collapsed
 wedge selects or deselects it instead (a branch or a wedge: the tips of its clade).
 
 **Which node am I on?** Pointing at a node gives it a soft **glow** (collapsed wedges
-included), and pausing brings up the [node card](#viewing-and-editing-node-data). A node
+included), and pausing brings up the [node card](#hover-cards). A node
 answers within its mark plus 2 px, at least a 9 × 9 px square; where two overlap, the
-nearer wins. The glow is the node's own colour (or a neutral accent): a click opens its
-menu. With **Shift** held it is the found colour where a shift-click will **add** the node
+nearer wins. The glow is the node's own colour (or a neutral accent). With **Shift** held it is the found colour where a shift-click will **add** the node
 and muted grey where it will **remove** it, and pointing at a branch glows its clade root
 and marks the tips a shift-click would take. The glow never appears in an export.
 
@@ -346,12 +333,9 @@ then, if the rest is still long, keeps the **first and last eight characters**:
 Influenza A virus (A/mallard/Sweden/1/2010)   ->   mallard/../1/2010)
 ```
 
-Both ends stay because neighbouring strains usually differ at both. It is display
-only: search, export and accession parsing see the full name. It acts in **every layout**,
-circular and unrooted included, and on **node names only**: a long scientific name is
-shortened by **Abbreviate Scientific Taxonomic Names** (the genus to its initial), and a
-label the circular or unrooted layout cuts with an ellipsis is a matter of **Tree share**,
-zoom or window size, not of this checkbox.
+It is display only: search, export and accession parsing see the full name. It acts in
+**every layout** and on **node names only**: a long scientific name is shortened by
+**Abbreviate Scientific Taxonomic Names** (the genus to its initial).
 
 ---
 
@@ -362,8 +346,7 @@ nothing to say whether `100` is a support value or a clade name. **When every in
 label looks like a support value** (bootstrap percentages, posterior probabilities, a
 0–1000 scale), they are read as confidence values, and everything that works on
 support works: colouring by it, support symbols, collapsing weak branches. A tree whose
-labels are names, or that mixes names and numbers, is left alone — a genuine name is
-never turned into a number.
+labels are names, or that mixes names and numbers, is left alone.
 
 **Settings → Files → "Treat internal labels as confidence values"**: **Auto** (the
 default: only when they *all* look like support), **Always** (every numeric label — the
@@ -373,7 +356,7 @@ whose branch lengths are malformed instead of refusing it.
 
 **MAD values are not support.** **Tools → MAD-Root** (Tria, Landan & Dagan 2017) gives
 every internal branch its minimal ancestor deviation — how far from a clock the tree
-would be if rooted there, *lower is better*. **MAD Confidence Values** shows them before
+would be if rooted there, *lower is better*. **Settings → Labels & Colors → MAD Confidence Values** shows them before
 any support value (`0.12/90`); phyloXML keeps them (`type="MAD"`), and rerooting any
 other way removes them. Support symbols, colouring and collapsing by support, the
 Support / Confidence search and the support statistics all ignore them, and Newick /
@@ -411,7 +394,9 @@ clean categories; numeric fields; very wide categories (more than 20 values); *I
 *Out-Group* fields; sparse fields (under two thirds of the tips); categories whose values
 barely repeat. **Never offered:** a single-valued field, an identifier-like text field (a
 different value on every tip), a field some tip carries twice, and fields about the
-*record* — ids, accessions, taxon ids, authors, data-use terms, embargo dates. A field
+*record* — ids, accessions, taxon ids, authors, data-use terms, embargo dates. On a tree
+that states branch events, a field named `mutations` (TreeTime's text of the same
+mutations, in any namespace) is not offered either. A field
 named for a **date** or **month** is offered only when every value is a number (a year, a
 month 1–12, Nextstrain's `num_date`), and then as a number.
 
@@ -425,21 +410,16 @@ with *show all*. Tips with **no value** are counted in a dashed-circle row pinne
 (they draw no dot). Click a row to give that value your own color; *Use Automatic
 Color* undoes it.
 
-**The legend gets a column of its own** at the right of a root-left tree, so the window
-shows what an export and `aptx_render` draw; a legend dragged away floats where it was put.
-Beside clade bars or brackets, which hold the right edge, it starts at the top left instead.
-Where the column would take more than 40% of the width, or leave the tree less than its
-smallest **Tree share**, an export at a fixed size first draws the legend smaller (down to
-6 pt, its swatches with it) to keep the column; failing that, it puts the legends in a band
-across the bottom of the page, below the tree, its axis and its name, a long list spread over
-columns (drawn smaller, down to 6 pt, where the band would take more than a third of the
-page; where not even 6 pt fits a third, the band may take up to half of it rather than the
-legends lie over the tree). Such an export puts a legend the clade marks sent to the top left
-in that band too. In
-the window, and where not even that fits, there is no column: the legend goes to the empty
-strip above the tree when it fits there (a matrix's column headers leave one), else it floats
-at its corner. In an export at a fixed size whose tip labels are under 11 pt, the legends are
-drawn at the labels' size. Off: **Settings → Layout → Legend in Its Own Column**.
+**The legend gets a column of its own** at the right of a root-left tree; a legend dragged
+away floats where it was put. Beside clade bars or brackets, which hold the right edge, it
+starts at the top left instead. Where the column would take more than 40% of the width, or
+leave the tree less than its smallest **Tree share**, the window has no column: the legend
+goes to the empty strip above the tree when it fits there, else it floats at its corner.
+An export at a fixed size first draws the legend smaller (down to 6 pt) to keep the column;
+failing that it puts the legends, one sent to the top left too, in a band across the bottom
+of the page — at most a third of the page, half where even 6 pt needs more — and only then
+treats them as the window does. Where its tip labels are under 11 pt, the legends are drawn
+at the labels' size. Off: **Settings → Layout → Legend in Its Own Column**.
 
 **Numeric fields.** A field is numeric only when **every** value is a plain decimal
 (`12`, `-0.5`, `1e3`); `0x1A` or `Infinity` make it a category. Spellings of one number
@@ -455,10 +435,9 @@ of only underscores, or only a qualifier, is no value. Display only: stored valu
 search, exports and the node window keep them verbatim. Taxonomy and sequence fields are
 never grouped.
 
-**Colors are stable.** A value keeps its color through subtrees, collapses and deletions
-— nothing recolors. A subtree never changes the offered fields or the chosen one, and
-edits or undo keep your field while any tip carries it. (A gradient spans the range of the
-tree or subtree shown; collapsing a clade does not change it.) Switching the palette
+**Colors are stable.** A value keeps its color through subtrees, collapses and deletions.
+A subtree never changes the offered fields or the chosen one, and edits or undo keep your
+field while any tip carries it. Switching the palette
 (**Settings → Labels & Colors**: Default or Colorblind-friendly) or **Reset to Defaults**
 reassigns colors. The values of a color-strip or symbol column and the states of the
 ancestral-state pies keep their colors in the same way; those use one fixed palette.
@@ -481,27 +460,28 @@ each is shown.
 `meta:` metadata field named after its header, spaces written `_` (menus show "Collection
 Date"); an `ns:name` header is kept as is; a column whose every filled cell is a number
 is stored as a number; the table's value replaces the tip's, an empty cell changes
-nothing. You choose the key column and what it matches on the tips (name, accession or
+nothing. What a tip states about its **branch** (a mutation read as an event, any
+per-branch field) is not changed by a table: such a cell is left alone and the report
+says how many were. You choose the key column and what it matches on the tips (name, accession or
 taxonomy), with a preview before anything is written. Tab-, comma- or
 semicolon-separated, fields may be double-quoted, `#` lines are skipped. **Import
 Metadata from URL…** reads the table from the web (a Google Sheet published as CSV, say);
 **Re-import Metadata** fetches the last file or URL again with the same choices.
+The address is saved with the tree for Re-import, so an address that carries a user name or
+password (`https://user:password@...`) is refused and nothing is sent.
 
 **Each field gets exactly one role:** a tip-aligned column, part of the label, or not
-drawn. Ten fields crammed into a label is unreadable; ten thin strips beside the tips is
-a figure.
+drawn.
 
-A ticked field is drawn, an unticked one is not. **All** ticks every field and **None**
-unticks every field; both leave the dialog open, and a field keeps the role its row
-shows, so **None** followed by ticking the three you want is the quick way through a
-long list.
+A ticked field is drawn. **All** / **None** tick or untick every field and leave the
+dialog open; a field keeps the role its row shows.
 
 ### The roles
 
 | "Show as" | what it draws |
 | --- | --- |
 | **Color strip** | a filled cell per tip, coloured by category |
-| **Symbol** | a glyph — filled when present, hollow when explicitly `no`/`absent`/`0`/`false`, nothing when missing; circle / square / diamond / triangle per column |
+| **Symbol** | a glyph — filled when present, hollow when explicitly `no`/`n`/`absent`/`0`/`false`/`-`, nothing when missing; circle / square / diamond / triangle per column |
 | **Heat map** | a cell coloured by the value's place in the numeric range |
 | **Heat map (matrix)** | as above, all matrix columns sharing **one** scale and legend, drawn as a contiguous grid (a clustergram) |
 | **Bar** | a bar whose length is the value's fraction of the range |
@@ -514,15 +494,14 @@ Heat-map cells at least 5 pixels on their shorter side, on a heat map of at most
 border in a darker shade of their own colour, so neighbouring cells with the same value stay countable.
 
 The roles follow the data: numeric fields get heat map / bar / stacked bar / pie,
-categories get strips and symbols. A field that cannot usefully be *coloured* (one
-value everywhere, or a different one on every tip, like an accession) is offered as
-text or label only; a field only on internal nodes can only go in the label.
+categories get strips and symbols. A field with one value everywhere, or a different one
+on every tip (an accession), is offered as text or label only; a field only on internal nodes can only go in the label.
 
 ### In the label
 
 Label metadata is drawn as **values only**, joined by ` | ` — `EPI1731 | E3` — so a value
 that contains a comma still reads as one field; the
-full list is one hover away in the [node card](#viewing-and-editing-node-data) and in
+full list is one hover away in the [node card](#hover-cards) and in
 **Display Node Data**. The **↑ / ↓** buttons set the order of the columns and of the
 label; a column can also be dragged by its header (a matrix can order itself — see
 [below](#a-heat-map-matrix-and-its-column-order)). Choosing a label field ticks
@@ -550,25 +529,22 @@ as rings, in circular.
 | **Manual** | where you put them |
 
 Only matrix columns move, and only among matrix places. A blank cell (*not assessed*)
-never counts as 0. In a **subtree view** only the columns its tips carry are drawn, and the matrix
-is scaled and clustered over its tips (its own dendrogram); **Same as Table** keeps the
-table's order, and the whole tree keeps every column. Hover a cell to read the tip, the column and the number (see
-[Hovering a cell](#viewing-and-editing-node-data)).
+never counts as 0. In a **subtree view** only the columns its tips carry are drawn, and the
+matrix is scaled and clustered over its tips; the whole tree keeps every column. Hover a
+cell to read the tip, the column and the number (see [Hovering a cell](#hover-cards)).
 
 **The clustered orders draw their tree** above the column names, each merge at its
 height, to scale. Read it: neighbouring columns can belong to different clusters, and
 only the dendrogram tells them apart. It disappears when you move a column by hand, and
 is not drawn in circular.
 
-**Clustered** is complete-linkage clustering on Euclidean distance (the default of R's
-`pheatmap` and `heatmap.2`); a tip missing either value is left out of that pair (R's
-`dist()` rule), so the order is that of `hclust(dist(t(m)), method = "complete")`.
-Euclidean distance counts two genes *absent* from the same strains as alike, so rare genes
-clump while sharing no strain. **Clustered (ignoring shared absence)** uses the
-**Bray–Curtis** dissimilarity, `sum|x − y| / sum(x + y)` over tips where both have a
-value, so a tip where both are 0 counts for nothing (the default of `vegan::vegdist()`;
-Sørensen–Dice on 0/1 data); it is for values of 0 or more — counts, abundances, a
-pan-genome's presence/absence
+**Clustered** is complete-linkage clustering on Euclidean distance; a tip missing either
+value is left out of that pair, so the order is that of R's
+`hclust(dist(t(m)), method = "complete")`. Euclidean distance counts two genes *absent* from
+the same strains as alike, so rare genes clump while sharing no strain. **Clustered
+(ignoring shared absence)** uses the **Bray–Curtis** dissimilarity, `sum|x − y| / sum(x + y)`
+over tips where both have a value (the default of `vegan::vegdist()`; Sørensen–Dice on 0/1
+data); it is for values of 0 or more
 ([`sparse-accessory-genome.xml`](https://github.com/cmzmasek/forester/blob/master/forester/demo/sparse-accessory-genome.xml)).
 Use **Same as Table** when the table already groups its columns.
 
@@ -590,9 +566,8 @@ as saved, in **Manual**. **Reset to Defaults** returns every tab to **Clustered*
   doi:10.2307/1942268.
 
 **Where it works.** Columns are drawn in the three rectangular orientations and in
-circular (as rings, with the legend). **Not in unrooted**: its tips sit at different
-radii in no fixed order, so there is no edge to line cells up against. The tab keeps its
-columns and draws them again when you switch back. Fields **in the tip label** work in
+circular (as rings, with the legend). **Not in unrooted**; the tab keeps its columns and
+draws them again when you switch back. Fields **in the tip label** work in
 all five layouts.
 
 ## Your figure is saved with the tree
@@ -642,7 +617,7 @@ on every machine. A figure exported while **Auto-hide Labels** hid marks says so
 
 | setting | what it does |
 | --- | --- |
-| **Export at a fixed figure size** | lays the whole tree out to fill an exact width × height, in mm, inches or pixels (presets: single column, 85 mm; double column, 170 mm), at a set DPI for raster files; the tip labels start from the font size you set, whatever the window's size or what was exported before, and shrink only as far as the page needs: for the width, and in the rectangular layouts for the rows too, so that every tip keeps its label where 6 pt can do it; there the domain track takes at most a quarter of the page; names that still do not fit are cut with an ellipsis; at the bottom of a root-left tree its name gets a band of its own, and legends without a column one below it |
+| **Export at a fixed figure size** | lays the whole tree out to fill an exact width × height, in mm, inches or pixels (presets: 85 mm and 170 mm), at a set DPI for raster files. Tip labels start at your font size and shrink only as far as the page needs, down to 6 pt (in rectangular layouts for the rows too); names that still do not fit are cut with an ellipsis. The domain track takes at most a quarter of the page. At the bottom of a root-left tree its name gets a band of its own, and legends without a column one below it |
 | **Raster export scale** | without a fixed size, renders PNG / JPG / TIFF at 1–8 × the window's size |
 | **Limit to Visible ('Screenshot')** | PNG and JPG of the visible part only |
 | **White Image Background** | exports in the light theme, whatever the window's theme |
@@ -675,7 +650,7 @@ distance from the root.
   field); the title shows **•** while changes are unwritten, and **Close** asks whether
   to write, discard or stay.
 - **Values are checked as you type** — a branch length that is not a number, a taxonomy
-  code that is not 3–5 capitals, an unknown rank, a bad DOI or URL, a latitude beyond
+  code that is not 3–5 capitals or digits, an unknown rank, a bad DOI or URL, a latitude beyond
   ±90 — and **Write to Tree** stays disabled until all are valid.
 - **Only what you changed is written.** Untouched branch lengths keep every digit; data
   the editor does not show (sequence annotations, lineages, polygons) survives.
@@ -724,23 +699,21 @@ Below, computed live:
 - **Annotation coverage** — how many tips carry taxonomy (and an identifier), distinct
   taxonomies, sequences, molecular sequences, domain architectures, dates,
   distributions, references; named internal nodes; event totals; every metadata field with
-  its node count — a quick way to see which tools will work.
+  its node count.
 - **Time axis** — for a dated tree: axis type, dated nodes, unit, root age or most
   recent date.
 
 One window per tab; it re-reads the tree after every change, keeping unwritten edits.
 
 **View → as phyloXML / as Newick / as Nexus** shows the tree as text — what *Save As*
-would write — in one window with a format switcher. Markup is muted so names stand out:
-syntax, lengths and support in grey, the document's own keywords (`#NEXUS`, `Begin
-Taxa;`, `Tree`, `End;`) and attribute names (`NTax=`, `branch_length=`) in the accent
-colour; a taxon *called* `End` stays plain. **Find** (⌘F) steps through hits with ↩ /
+would write — in one window with a format switcher. Markup is muted so names stand out;
+keywords and attribute names take the accent colour. **Find** (⌘F) steps through hits with ↩ /
 ⇧↩; **Wrap lines**, **Copy**, **Save As…**. It regenerates after the tree changes.
 
+<a id="hover-cards"></a>
 **Hovering a node** shows a card — name, distance to parent, date, depth, support,
 taxonomy, each sequence's accession and symbol, events, metadata, and for an internal
-node its tip count. It is drawn on the canvas, never a separate window, and follows the
-theme.
+node its tip count.
 
 **Hovering a cell** of a metadata column shows the tip, the field and its value, and
 for a heat map the scale the colour came from. A never-filled cell reads *not assessed*,
@@ -761,13 +734,22 @@ Re-root with **Root/Reroot** in a node's menu (click the node), or with **Tools 
 Midpoint-Root**, **Tools → MAD-Root** or **Tools → Best Clock Root** (**Analysis → GSDIR**
 chooses a root too). Each is undoable and adds a sentence to the description.
 
+**Branch Events** (*Display Data*; offered, and ticked, when a tree states any) writes
+the events a tree states on its branches, such as mutations, along those branches in all
+five layouts: a branch's first three, then how many more
+(`S:D614G, S:N501Y, nuc:A123G, +5 more`). With **Auto-hide Labels** on, events give way to
+names, numbers, other branches' events and, in circular and unrooted, other branches;
+switching them on removes no name or number. A text that would run off the canvas is not
+written. The root's events are not written along a branch (it has none). A node's hover
+card lists the first ten events of its branch, **Display Node Data** all of them. The
+search has the field **Branch Events**, and **Any Text** reads it. The Triangular type
+shows none. The switch is saved with the figure.
+
 **Best Clock Root** puts the root where the [clock plot](#clock-plot)'s line fits best:
 the place with the least sum of squared residuals of the plot's own regression (tip date
-against divergence from the root, tips only). Only a root at which divergence *grows*
-with time counts. Each branch answers with the point on it where its line fits best, and
-is passed over when the line does not rise there; so the root chosen can fit a little
-worse than a root at which every tip is equally far away — that one has a rate of zero
-and no clock at all. It is offered on a divergence tree whose tips are dated and whose
+against divergence from the root, tips only). Only a place where divergence *grows* with
+time counts, so the root chosen can fit slightly worse than one with a rate of zero. It is
+offered on a divergence tree whose tips are dated and whose
 ancestors are not (greyed otherwise, with the reason), not in a subtree view. Three
 answers change nothing: the root is already the best one; no branch's best fit rises;
 the tree has negative branch lengths, no branch with a length, or a single branch above
@@ -780,10 +762,14 @@ records the rate and R² found. Demos:
 - a tree its phyloXML marks `rerootable="false"` (a reconciled gene tree, say);
 - a **time tree** — most internal nodes dated (a chronogram, a BEAST MCC tree, a
   Nextstrain tree): its branch lengths are times from its root. A tree with only its
-  *tips* dated can be re-rooted — that is what a root-to-tip regression does.
+  *tips* dated can be re-rooted.
+- a tree that states **events on its branches** (`aptx:branch_event` properties on the
+  parent branch, such as mutations read from a TreeTime or Nextstrain file): a new root
+  would turn some of them around. phyloXML keeps the events; a tree saved as Newick or
+  Nexus is saved without them. Demo pair: `branch-events.xml`, `branch-events-none.xml`.
 
-**A warning when internal nodes carry data.** A name, taxonomy, events, a date or
-metadata on an internal node describes its clade, and re-rooting changes the clades
+**A warning when internal nodes carry data.** A name, taxonomy, a sequence, events, a date,
+metadata or other node data on an internal node describes its clade, and re-rooting changes the clades
 between the old and new root. Before such a re-root Archaeopteryx says how many —
 *"This tree has data on 12 internal nodes. Re-rooting changes the clade of 4 of them, so
 their data may no longer describe them."* — and you choose **Re-root** or **Cancel**.
@@ -821,7 +807,7 @@ Reconciliation opens its results in a **new tab** instead.
 
 Besides the node menu (cut, copy, paste, add, delete, swap, ladderize, node style):
 
-- **Tools → Delete Selected Tips** / **Retain Selected Tips** — prune to, or by, the
+- **Tools → Delete Selected Tips** / **Retain Selected Tips** — remove, or keep only, the
   selected and found tips.
 - **Tools → Select Representative Tips…** — groups tips close in tree distance and keeps
   one per group (the most central, or the most divergent), by a distance cutoff or a
@@ -868,24 +854,24 @@ a phylogeny. The results open in a new tab; **Node Events** (*Display Data*) mar
 
 Two **search boxes** (**A** and **B**) highlight matches: by A in **red**, by B in its
 colour, by **both** in **teal**. B's colour (**Settings → Labels & Colors →
-Found/Selected Colors**) is **Electric Violet** (default), **Neon Magenta** or **Emerald
+Found/Selected colors**) is **Electric Violet** (default), **Neon Magenta** or **Emerald
 Green**. With both filled, **Combine:** keeps them **independent** (default) or makes one
 result, **A AND B** or **A OR B**, which drives the highlight, stepping, counter and
 export.
 
 Each box chooses a **Field** and a **Match**:
 
-- **Field** — only fields this tree has, named as in **Display Data**. **Any Text** (the
+- **Field** — only fields this tree has. **Any Text** (the
   default) searches every text field and your metadata; or pick **Node Name**, a
   taxonomy field (**Scientific**, **Common**, **Code**, **Identifier**, **Synonym**,
   **Lineage**), a sequence field (**Seq Name**, **Gene Name**, **Gene Symbol**, **Seq
-  Accession**), **Annotation**, **Domain**, or a metadata field (`data:host`). Numeric
+  Accession**), **Annotation**, **Domain**, **Branch Events**, or a metadata field (`data:host`). Numeric
   fields — **Branch Length**, **Support / Confidence**, numeric metadata fields — and
   **structure** fields (`Structure:` **Clade Size (tips)**, **Number of Children**,
   **Depth from Root (edges)**, **Distance from Root**, **Node Type**) find, say, every
   clade over 50 tips or every unresolved node.
 - **Match** — for text **contains** (default), **starts with**, **ends with**, **whole
-  word**, **regular expression**; for numbers **equals**, **not equal**, **less than**,
+  word**, **regex**; for numbers **equals**, **not equal**, **less than**,
   **at most**, **greater than**, **at least**, **range**.
 
 For a specific text field the box **suggests the values the tree has**, filtered as you
@@ -907,18 +893,15 @@ one); hover it for the A / B / Selected breakdown.
 
 ## Time trees & chronograms
 
-However the dates arrive — **BEAST / BEAST X** output, an **Auspice / Nextstrain** JSON,
-**extracted from the tip labels**, or a phyloXML `<date>` — they land in one date model
-that every time-tree feature reads, so the toolkit works the same on any dated tree:
+Dates from **BEAST / BEAST X** output, an **Auspice / Nextstrain** JSON, the tip labels or
+a phyloXML `<date>` are treated alike:
 
 - A **time tree** — most internal nodes dated — is **auto-detected**, marked with a
   **"Time tree"** badge, and given the **right axis per tree from its own dates' unit**:
-  **Geologic (ICS)** for millions of years, **Calendar-year** for an epidemiology tree. A
-  dinosaur tree and a SARS-CoV-2 tree in two tabs each show their own axis; there is no
-  global switch. Tip dates alone do neither: a divergence tree whose tips carry their
-  sampling dates opens on its distance scale and without the badge, because nothing says
-  its branch lengths are years — **Settings → Overlays → Time Axis → Calendar** is yours
-  to choose when they are.
+  **Geologic (ICS)** for millions of years, **Calendar-year** for an epidemiology tree.
+  The axis is per tab. Tip dates alone give neither badge nor axis (nothing says the
+  branch lengths are years); choose **Settings → Overlays → Time Axis → Calendar** when
+  they are.
 - **Node-age (HPD) bars / spindles** draw divergence-time uncertainty, **fossil-range
   (FAD/LAD) bars** a fossil tip's stratigraphic duration, and **Color by → date** shades
   tips by sampling date — each turning on by itself when the data is there.
@@ -930,7 +913,7 @@ distance scale.
 ### Time | Div: the time or the divergence layout
 
 A tree that says, for every branch, both *how long* it lasted and *how much* changed
-along it gets a **Time | Div** toggle (left panel, under the P/A/C layout buttons).
+along it gets a **Time | Div** toggle (left panel, under the phylogram / aligned phylogram / cladogram buttons).
 **Time** lays it out in time, with its time axis; **Div** in substitutions per site.
 The divergence is either **recorded** on every node (Nextstrain's `div`) or
 **derived** from a clock **`rate`** on every branch (BEAST) as rate × the branch's
@@ -955,14 +938,15 @@ switching back is exact.
 
 ### Clock plot
 
-Under **Time | Div**, the **Clock plot** button opens a window that plots each tip's
-**date** against its **divergence** from the root, with a straight line through the
-tips (a root-to-tip regression). Under the plot:
+The **Clock plot** button (under **Time | Div**, or in its place) opens a window that
+plots each tip's **date** against its **divergence** from the root, with a straight line
+through the tips (a root-to-tip regression). Under the plot:
 
-- **Rate**: the slope, in substitutions per site per year (per unit of the tree's dates
-  where they are not calendar years). Negative where divergence falls with time.
+- **Rate**: the slope, in the tree's distance unit (substitutions per site, where the
+  file says so) per year, or per unit of the tree's dates where they are not calendar
+  years. Negative where divergence falls with time.
 - **Root date, by the line** (where the line comes down to the root's divergence) over
-  **Root date, in the tree**.
+  **Root date, in the tree** (none where only the tips are dated).
 - **R²** and the number of **Tips** in the fit.
 
 The line is ordinary least squares over the **tips only** (an ancestor's date was
@@ -976,10 +960,12 @@ selects tips — the tree's own selection (**Deselect all** clears it); identica
 are one dot; in a subtree view the plot is the clade's.
 
 **Regression line** shows or hides the line; **Internal nodes** adds the ancestors'
-points (off at first: a deep root crowds the tips into a corner). The button is offered
-on a tree with **Time | Div** that has three tips or more, not all sampled on one date.
+points where they are dated (off at first). The button is offered on a tree with
+**Time | Div**, and on a divergence tree whose tips alone are dated (by the file or by
+their names; tips only), with three tips or more, not all sampled on one date.
 Demos: `clock-plot.nex` (an outlier and four identical samples) and its twin
-`clock-plot-one-date.nex` (Time | Div, no clock plot).
+`clock-plot-one-date.nex` (Time | Div, no clock plot); `root-to-tip.xml` (tips alone
+dated).
 
 ## BEAST and BEAST X output
 
@@ -1020,9 +1006,7 @@ Samples dated only to a month or year keep their interval: on calendar time a
 
 The node-age overlay has two shapes (**Settings → Overlays → Data Overlays → Node age
 shape**): a **Bar** across the 95% HPD interval (the FigTree convention), or a
-**Spindle** peaking at the point estimate and narrowing to the bounds — a schematic of
-the summarized uncertainty, not the raw posterior density, which a summary tree does
-not carry.
+**Spindle** peaking at the point estimate and narrowing to the bounds (a schematic, not the posterior density).
 
 ## MrBayes, TreeTime and Nextstrain (Nexus)
 
@@ -1041,8 +1025,11 @@ search and inspect.
 (years) and `divergence_tree.nexus` (substitutions per site). A `date=` becomes a
 calendar date only where the parent-to-child date differences reproduce the branch
 lengths — so the time tree opens **on the Calendar axis** and the divergence tree does not
-(its dates stay descriptions, and it can be re-rooted). `mutations="A54G,T92C"` is read
-whole, and TreeTime's annotations are filed as `treetime:<key>`. TreeTime's **Newick**
+(its dates stay descriptions). `mutations="A54G,T92C"` is kept whole, as
+`treetime:mutations` (TreeTime's annotations are filed as `treetime:<key>`), and each
+mutation is also read as an event on its branch, written as the file writes it (`A54G`;
+`S:D614G` where a piece names its own gene). A piece that does not read as a
+mutation makes no event. A tree with such events is [not re-rooted](#re-rooting). TreeTime's **Newick**
 glues an internal name to its confidence — `NODE_00000161.00` is `NODE_0000016` with
 confidence `1.00` — and they are separated on open. Its `auspice_tree.json` (the only
 output with full-precision dates) opens as an [Auspice JSON](#auspice--nextstrain-json).
@@ -1070,9 +1057,7 @@ it any time. It reads ISO (`2021-03-15`), numeric (`15/03/2021`), month-name
 (`01-Dec-2015`), decimal-year (`2021.37`) and bare-year (`…/2012`) dates, shows a
 **preview** of every tip before writing, and on Apply sets each tip's `<date>` and a
 numeric `data:date`, and the tree gains a **Color by → data:date** gradient. It gets no
-time axis from this — tip dates alone do not say the branch lengths are years (the
-[Newick time trees](#newick-time-trees-no-dates-in-the-file) below are dated on every
-node as they open, and those do). An incomplete date maps to the middle of its interval (`2021` →
+time axis from this (see [Time trees](#time-trees--chronograms)). An incomplete date maps to the middle of its interval (`2021` →
 mid-2021); an ambiguous one (`05/03`) is read **day-first** by default, switchable in the
 preview. Undoable.
 
@@ -1084,9 +1069,8 @@ TreeTime and Nextstrain also export time trees as plain **Newick** — branch le
 years, each tip's date **minus its distance from the root** is the same date, the root's.
 Where the labels agree, **every node is dated** on open (root date + distance), the tree
 opens on the **Calendar axis**, the description records the root date — and, being a time
-tree, it **refuses re-rooting**. A divergence tree cannot pass (its tips sit ~0.001 from
-the root while its labels span years). The same guards apply: 19 in 20 agreeing, samples
-at different times, a tree with its own dates never touched. Demo pair:
+tree, it **refuses re-rooting**. A divergence tree does not pass. The same guards apply:
+19 in 20 agreeing, samples at different times, a tree with its own dates never touched. Demo pair:
 `newick-time-tree.nwk` and `newick-divergence-tree.nwk` — same topology and labels, only
 the first becomes a time tree.
 
@@ -1098,9 +1082,8 @@ named bands — **System/Period** over **Series/Epoch** — so clades read direc
 the Cretaceous, Jurassic, Triassic, ….
 
 The axis is **per tree**, derived from the unit of the tree's own `<date>` values; dates
-with **no unit** get no time axis — the size of the numbers is never taken as a unit (the
-one exception is a BEAST tree whose tip labels date its heights; see
-[BEAST and BEAST X output](#beast-and-beast-x-output)). The Settings dropdown overrides
+with **no unit** get no time axis, except a BEAST tree whose tip labels date its heights
+(see [BEAST and BEAST X output](#beast-and-beast-x-output)). The Settings dropdown overrides
 the axis for the current tab, or turns it off, and a saved tree keeps a deliberate
 choice.
 
@@ -1118,15 +1101,14 @@ The bands **adapt to the span of the tree**, always covering it with some detail
 | into the Proterozoic | **Erathem/Era** over **System/Period** |
 | into the Archean | **Eonothem/Eon** over **Erathem/Era** |
 
-So a tree of life is fully banded, and a Late Cretaceous tree is banded *Late Cretaceous*
-over *Cenomanian … Maastrichtian* (stages exist for the Phanerozoic only). Demo:
+Stages exist for the Phanerozoic only. Demo:
 **late-cretaceous-stages.xml** (*Late Cretaceous Dinosaurs*).
 
 The tree is anchored by its **root age** — the oldest `<date>`, or **"Set root age…"** —
 and each Ma spans one branch-length unit, so a **fossil-only** clade works: an all-extinct
 ammonite tree ends at 66 Ma rather than being stretched to the present.
 
-**Settings → Overlays** (with the geologic axis on; off by default, saved per tree):
+**Settings → Overlays** (off by default, saved per tree):
 **Time-Axis Grid Lines** draws faint lines at the finer band's boundaries; **Geologic
 Boundary Ages** labels the coarser band's boundaries (*201.4* at the base of the Jurassic).
 
@@ -1142,8 +1124,7 @@ of the **International Commission on Stratigraphy (ICS / IUGS)**
 A fossil taxon is known from a *stratigraphic range*, from its **First Appearance Datum**
 (FAD) to its **Last Appearance Datum** (LAD). **Settings → Overlays → Data Overlays →
 Fossil Range Bars (FAD/LAD)** draws, on a dated phylogram, a capped bar over the terminal
-branch of each tip whose `<date>` has a **min/max** — read against the
-[geologic axis](#geologic-time-axis), a stratigraphic-range figure without hand-drawing.
+branch of each tip whose `<date>` has a **min/max** (read against the [geologic axis](#geologic-time-axis)).
 It turns on by itself when the tree has fossil tip ranges, and is drawn in every
 rectangular orientation and as radial segments in circular. The range is the tip's
 phyloXML `<date>` (value / min / max), so it works on a tree time-scaled by any tool.
@@ -1188,7 +1169,10 @@ Phylodynamics (Nextstrain JSON)**. It maps onto features the viewer already has:
   divergence.
 - each **discrete trait** — `country`, `region`, `clade_membership`, `host`, … — becomes a
   **`nextstrain:<trait>`** metadata field to color by, tabulate or search, and each trait's
-  per-node **confidence** drives the **Ancestral-State Pies**.
+  per-node **confidence** drives the ancestral-state pies (the **Ancestral pie:** dropdown).
+- the **mutations** a branch states (`branch_attrs.mutations`) are read as events on that
+  branch, one `aptx:branch_event` each: `nuc:A123G` for a nucleotide change, `S:D614G`
+  for a change in gene S, as the file's own keys name them. A tree with such events is [not re-rooted](#re-rooting).
 
 The map, entropy and frequencies panels are not imported.
 
@@ -1215,25 +1199,22 @@ Shaded boxes you choose *drawn as bars* or *drawn as brackets*, and the columns 
 the boxes (see below).
 
 To **remove the marks**, pick *(none) — stop drawing the clade marks* at the top of the
-rank list (offered only when there are marks, and never preselected, so OK cannot wipe
-them by accident). It removes the drawing only: clade taxa you wrote into the tree stay
+rank list (offered only when there are marks). It removes the drawing only: clade taxa you wrote into the tree stay
 (undo them with **⌘Z**). **Reset to Defaults** clears the marks too.
 
 ### More than one rank at once
 
-Up to **three ranks** draw at once (the main rank plus two **Additional nested levels**):
-bars and brackets as nested columns, the finest nearest the tips. Colours are
+Nested columns stand finest nearest the tips. Colours are
 **hue-banded** — each broadest-rank clade owns a slice of the colour wheel and the clades
 inside are shades of it; a single rank gets the plain palette. Containment is read from
 the **tree**; a clade whose broader rank is unresolved is drawn desaturated.
 
-**Shaded boxes** take up to two bar or bracket columns too (genus boxes with family
-brackets); the boxes are one level and sit behind the tree. A column at the **same rank**
+With **Shaded boxes** (genus boxes with family brackets), a column at the **same rank**
 as the boxes names each box, one legend row per taxon. Demo:
 `clade-boxes-with-brackets.xml`.
 
-- **Label angle is per level** (*Vertical / Diagonal / Horizontal*); Horizontal suits many
-  small clades.
+- **Label angle** of each bar or bracket level (*Vertical / Diagonal / Horizontal*);
+  Horizontal suits many small clades.
 - **Skip single-member clades** (on by default) drops bars and brackets for one-tip taxa; a
   shaded box is never skipped.
 
@@ -1249,9 +1230,8 @@ in the colours they have on the whole tree; a subtree none of whose tips is plac
 such legend. Collapsing a clade changes no count in it; a taxon only collapsed tips are
 placed at is greyed.
 
-Around a **collapsed clade** a mark covers the rows on screen: the wedge's row counts for
-every clade that holds the wedge whole, or is the wedge. A clade that is only a part of a
-larger wedge has no mark until the wedge is opened; the legend still lists and counts it.
+A **collapsed clade** counts as its one row in every mark that holds it; a clade hidden
+inside it has no mark until it is opened (the legend still lists and counts it).
 The wedge's row in the metadata columns and in the alignment is empty.
 
 **Named beside each box** draws the names instead of a legend where they fit without
@@ -1282,8 +1262,8 @@ Subtrees via Taxonomic Rank**:
 | Source | What places a tip |
 | --- | --- |
 | **The tree's own annotations** (offline) | its `<taxonomy>` at the rank, else a field named for the rank **in any namespace** (`vipr:Genus`, `BVBRC:species`, `repseq:family`, `ncbi:family`, `gtdb:family` — the name after the colon decides), else the nearest ancestor naming one by its taxonomy or its field; nothing is looked up |
-| **NCBI and UniProt for every tip** (online) | its own annotation or field first; else its NCBI id, its name, or its label looked up; a tip's own identity overrides an ancestor's annotation, which only fills what the databases cannot |
-| **The tree first, the databases for its gaps** (online) | the tree's annotations; only the tips they leave unplaced are looked up |
+| **NCBI and UniProt for every tip; a tip's own identity overrides the tree** (online) | its own annotation or field first; else its NCBI id, its name, or its label looked up; a tip's own identity overrides an ancestor's annotation, which only fills what the databases cannot |
+| **The tree first; NCBI and UniProt only for the tips it cannot place** (online) | the tree's annotations; only the tips they leave unplaced are looked up |
 
 The rank chooser lists the ranks the tree names whose taxa **repeat** (at most three taxa
 per five placed tips) and, for an online source, the major ranks it could still look up —
@@ -1336,8 +1316,7 @@ Demo: `ncbi-lineage-metadata.xml`.
 - **the lineages of the tips below it** (from the cache, else from the tips' `ncbi:` /
   `gtdb:` fields, else their rank fields in any other namespace, else their own
   taxonomies): a taxon **no** tip below belongs to is a
-  *wrong taxon* (a "Bacteria" node an old lookup had resolved to the stick-insect genus
-  *Bacteria* Latreille is exactly that) and the deepest taxon all those tips share is
+  *wrong taxon* (the stick-insect genus *Bacteria* over bacterial tips) and the deepest taxon all those tips share is
   proposed; a taxon only **some** belong to *sits too deep*, with the same proposal; and
   the tips also tell the taxon's **rank** (`genus Felidae` over two cats → *family*);
 - **NCBI Taxonomy by the node's id**, when cached or looked up: its name and rank.
@@ -1371,13 +1350,13 @@ the GTDB release that made your table. Undoable.
 ## Tip images
 
 **Settings → Overlays → Tip Images** draws a picture at each branch end — a photo, a
-silhouette, a specimen — at the height set by the slider beside it (aspect kept). A tip's
+silhouette, a specimen — at the height set by **Tip image size** (aspect kept). A tip's
 image comes from a **local file** (relative to the tree's folder, or absolute) or an
 **http(s) URL** (fetched once, in the background, and cached in
 `~/.archaeopteryx/image-cache`, so it works offline afterwards). The reference is read
 from a metadata field (`image`, `img`, `photo`, `silhouette`, `picture`, `thumbnail`,
-`tip_image`, `image_url`), a taxonomy `<uri>` of type `image_url`, or any metadata field ending
-in `.png`, `.jpg`, `.jpeg`, `.gif` or `.bmp` (not SVG yet). The easy way: an image column in
+`tip_image`, `image_url`), a taxonomy `<uri>` of type `image_url`, or any metadata value ending
+in `.png`, `.jpg`, `.jpeg`, `.gif` or `.bmp` (not SVG). The easy way: an image column in
 a table loaded with **File → Import Metadata**. A tree with image references turns Tip
 Images on by itself.
 
@@ -1393,9 +1372,8 @@ faint broken-image marker.
 **File → Load Alignment (FASTA)…** draws a multiple sequence alignment **beside the tree**:
 each row joins the tip of the same name as a track of coloured residue cells. Saved as
 phyloXML, the tree **embeds the alignment** (on each tip's molecular sequence). A tree that
-carries aligned sequences **opens without the alignment track** — the tree comes first — and
-offers it one click away (**Sequence Alignment**); saved while the alignment shows, it reopens
-showing it. A **Nexus** file with a tree and a
+carries aligned sequences opens with the track off (tick **Sequence Alignment**), unless it
+was saved with the track showing. A **Nexus** file with a tree and a
 `CHARACTERS` or `DATA` matrix (MrBayes, PAUP\*, …) carries its alignment the same way —
 interleaved matrices, `MATCHCHAR` (`.`), `[ ]` comments, and names differing only in case or
 `_` versus space are handled.
@@ -1416,14 +1394,13 @@ interleaved matrices, `MATCHCHAR` (`.`), `[ ]` comments, and names differing onl
 | *aliphatic (hydrophobic)* | the physico-chemical class — the grouping the cell is coloured by |
 | **Hydropathy (Kyte–Doolittle)** | +4.5 (isoleucine) to −4.5 (arginine) |
 
-The column moves if you realign; the **residue number** maps back onto the real protein or
-gene — for a structure, a mutation list, a paper — without counting gaps. A gap says only
-that. Nucleotides get the base and purine/pyrimidine but no hydropathy (the scale is for
-amino acids), nor do `B`, `X` and `Z`. Kyte & Doolittle (1982) is cited under **Help →
+The **residue number** is the position in the ungapped sequence, so it maps onto the
+protein or gene itself. Nucleotides get the base and purine/pyrimidine but no hydropathy,
+nor do `B`, `X` and `Z`. Kyte & Doolittle (1982) is cited under **Help →
 References**.
 
 The **Sequence Alignment** checkbox (*Display Data*; shown only for a tree with aligned
-sequences; not ticked on opening unless the tree's saved figure has it on) is **per tab**; **Settings → Overlays** has it too, with the
+sequences) is **per tab**; **Settings → Overlays** has it too, with the
 **Alignment column width** (remembered). Loading is undoable, and the track renders in
 every export. It is drawn in the rectangular **root-left** layout. Demo: **Alignment next
 to Tree**.
@@ -1453,8 +1430,8 @@ labels itself with its measure and count, in exports too: `Consensus identity (n
 The first two run from 0 to 1 and count gaps against a column (half gaps caps it at 0.5).
 Upper and lower case are one residue; a short row counts as gapped past its end; ties go
 alphabetically; ambiguity codes (N, X, B, Z…) are ordinary residues. These measures work on
-nucleotides too; they are not the amino-acid property score Jalview calls "Conservation"
-(Livingstone & Barton 1993). Definitions and citations: **Help → References**.
+nucleotides too; they are not the amino-acid property conservation score of Livingstone &
+Barton (1993). Definitions and citations: **Help → References**.
 
 ## Genome regions (the gene track)
 
@@ -1504,7 +1481,7 @@ UniProt one. An accession whose source is missing or unknown opens nothing.
 
 The anchor, the family prefix and the naming are saved with the figure; Reset to Defaults
 returns them to automatic. Demo pair: `genome-regions.xml` and its twin
-`genome-regions-none.xml`, a gene-family tree that is not offered the track.
+`genome-regions-none.xml` (not offered the track).
 
 ## Broken (truncated) long branches
 
@@ -1512,19 +1489,18 @@ returns them to automatic. Demo pair: `genome-regions.xml` and its twin
 distant outgroup, a fast lineage — **shortened, with a break glyph** (`─//─`), and
 re-derives the depth scale so the rest of the tree reclaims the width. Display only: the
 branch length is unchanged and still shown as its label. A branch is *long* above **8×
-the median** positive branch length (robust to the outlier itself and to zero-length
-polytomy branches), so a near-clock tree shows no breaks. It works in every phylogram
+the median** positive branch length, so a near-clock tree shows no breaks. It works in every phylogram
 layout — rectangular (unaligned and aligned; in aligned the tip still meets the label
 column), circular and unrooted (the spoke is shortened, the glyph rides it). In the
 rectangular and circular layouts the **scale bar** stays, sized to the unbroken scale,
-while the **axis** and **grid lines** are hidden — no linear ruler can span a truncated
-branch. Demo: **Break Long Branches**.
+while the **axis** and **grid lines** are hidden. Demo: **Break Long Branches**.
 
 ## Tanglegrams
 
 A **tanglegram** links two trees' matching tips to show how congruent they are (gene vs.
 species tree, host vs. parasite, two methods). With two trees open, **Analysis → Create
-Tanglegram…**, choose them and the field to link on (node name, taxonomy or sequence); it
+Tanglegram…**, choose them and what links each tree's tips (node name, a taxonomy field or
+the sequence name; or an association file where the two trees name their tips differently); it
 opens in its own window, the second tree mirrored, reporting the **crossing** connectors
 and a normalised **entanglement** score.
 
@@ -1545,8 +1521,8 @@ stable, with random restarts, keeping the fewest crossings (it never adds any).
 **Entanglement** is in [0, 1]: **0** when the leaf orders agree, **1** when fully reversed.
 Two connectors cross exactly when their tips are in opposite order in the two trees, so
 crossings are discordant pairs — the Kendall-τ distance — divided by *n*(*n*−1)/2 to compare
-trees of different sizes. It is simpler than the leaf-position-based *entanglement* of
-dendextend.
+trees of different sizes. It is not the leaf-position-based *entanglement* of dendextend
+(Galili 2015).
 
 - Kendall MG (1938): "A New Measure of Rank Correlation", *Biometrika* 30(1–2):81–93.
 - Galili T (2015): "dendextend: an R package for visualizing, adjusting and comparing
@@ -1558,7 +1534,7 @@ dendextend.
 
 `aptx_render` draws a tree to a file without opening Archaeopteryx, with the **same
 renderer and exporters** as the window — for a folder of trees, a figure that must follow
-its data, or a reproducible methods section. (Everything it does, the window does too.)
+its data, or a reproducible methods section.
 
 ### Running it
 
@@ -1569,8 +1545,7 @@ java -cp forester.jar org.forester.application.aptx_render  tree.xml  figure.pdf
 alias aptx_render='java -cp /path/to/forester.jar org.forester.application.aptx_render'
 ```
 
-With no options it writes a 180 × 130 mm figure at 300 dpi, drawn as Archaeopteryx would
-draw the tree on opening it. `-help` lists the options.
+With no options it draws the tree as Archaeopteryx would on opening it. `-help` lists the options.
 
 ### The output format is the file extension
 
@@ -1578,7 +1553,7 @@ draw the tree on opening it. `-help` lists the options.
 | --- | --- |
 | `figure.pdf` | vector PDF — the usual choice for a manuscript |
 | `figure.svg` | vector SVG — for editing in Illustrator or Inkscape |
-| `figure.eps` | vector EPS — where a journal still asks for it |
+| `figure.eps` | vector EPS — for journals that ask for it |
 | `figure.png` | raster PNG, with the true DPI recorded in the file |
 | `figure.jpg` | raster JPEG (lossy; PNG is better for line art) |
 | `figure.tiff` | raster TIFF |
@@ -1593,7 +1568,7 @@ is refused.
 | `-size=<W>x<H><unit>` | figure size — `170x120mm`, `8x6in`, `1200x900px`. Default `180x130mm` |
 | `-dpi=<n>` | dots per inch, default `300` |
 | `-style=<s>` | `rectangular`, `circular` or `unrooted`. Default: the layout of the [figure saved with the tree](#the-figure-saved-with-the-tree), else `rectangular` |
-| `-labels=<d>` | in `circular` and `unrooted`: `radial` (default — names ride the spoke) or `horizontal`. Pin it in a script whose figure must not change between versions |
+| `-labels=<d>` | in `circular` and `unrooted`: `radial` (default — names ride the spoke) or `horizontal` |
 | `-phylogram` | draw branch lengths to scale |
 | `-cladogram` | ignore branch lengths |
 | `-support` | show confidence / support values |
@@ -1606,21 +1581,18 @@ is refused.
 Without `-phylogram` or `-cladogram`, a tree with branch lengths is drawn as a phylogram.
 `-color` takes a metadata field's reference (`data:host`, `beast:rate`, `beast:region`, …); one the
 tree lacks stops the render with the list of those it has. In a rectangular figure the
-legend gets its own column at the right wherever that leaves the tree room (on a small page
-drawn smaller, down to 6 pt, to keep it), and otherwise goes to a band across the bottom of
-the page, below the tree — or, where not even that fits, above the tree when it fits there.
+legend gets a column at the right where that leaves the tree room (drawn smaller on a small
+page, down to 6 pt); else a band across the bottom of the page; else the room above the
+tree, when it fits there.
 
 ### Size and DPI
 
-**The figure is laid out at its physical size**: a 12-point label takes the same share of a
-170 mm page at 150 or 600 dpi. Prefer `mm` or `in` — with them the size sets the page and
-`-dpi` the pixels of a raster file (vector output ignores it); with `px`, `-dpi` decides the
-page, and `-size=1000x1000px -dpi=300` is a page 3.3 inches across on which labels collide.
-`aptx_render` adds a note when a pixel size makes a page smaller than the default figure;
-`-dpi=72` lays a pixel size out like a window of that size.
-Journal columns: `-size=85x110mm` single, `-size=170x120mm` double. A tree too dense for
-its size has its labels drawn smaller, down to 6 pt, and past that hidden rather than
-overlapped, and `aptx_render` says so — a larger `-size` is the fix.
+**The figure is laid out at its physical size.** With `mm` or `in` the size sets the page
+and `-dpi` only the pixels of a raster file; with `px`, `-dpi` sets the page
+(`-size=1000x1000px -dpi=300` is 3.3 inches across), and `aptx_render` says so when that page
+is smaller than the default; `-dpi=72` lays a pixel size out like a window of that size.
+Journal columns: `-size=85x110mm` single, `-size=170x120mm` double. Labels too dense for the
+page are drawn smaller, down to 6 pt, then hidden, and `aptx_render` says so.
 
 ### Examples
 
@@ -1670,13 +1642,9 @@ applies it as the window does on opening, and a report line says what it applied
 Saved figure: layout unrooted, Color by vipr:Host, 1 clade level (a flag given wins; -nofigure ignores it)
 ```
 
-An option you give wins over the figure (`-support` and `-bl` switch values on; they do not
-switch them off). `-nofigure` renders from the documented defaults and your options only — for
-a script whose figure must not change when the file is saved again from the window.
-
-When neither `-color` nor a saved figure chooses a field, `aptx_render` colours the tips by a
-metadata field it picks, as the window does on opening a tree; `-color=none` draws the
-tree uncoloured.
+An option you give wins over the figure (`-support` and `-bl` only switch values on).
+With neither `-color` nor a saved figure, the tips are coloured by a field the program picks,
+as in the window.
 
 ---
 
@@ -1706,8 +1674,7 @@ writes the application's saved settings, directories, recent files or theme. It 
 register its fonts (Source Sans 3, Liberation Sans, Noto Sans) in your JVM when
 `Configuration` loads, so your program can use them too.
 
-`end()` closes the viewer at once, without asking about unsaved edits — ask first if you
-want a confirmation — together with the windows it opened (Settings, a report, the clock
+`end()` closes the viewer at once, without asking about unsaved edits, together with the windows it opened (Settings, a report, the clock
 plot); work that finishes afterwards changes nothing. A modal dialog that your window
 owns stays until the user dismisses it. After `end()`, remove the panel and the menu bar,
 or dispose their window. `isClosed()` tells whether a viewer has ended.
@@ -1729,6 +1696,13 @@ The remaining switches, by **Settings** tab (each with a tooltip):
 | **Overlays** | **Scale Grid Lines** and **Scale Axis** (phylograms); **Zebra Stripes** (every other tip row shaded); **Internal Taxonomy Key** (a legend of the internal nodes' taxa); the tree's name and the **Overview** miniature, and its corner |
 | **Fonts, Nodes and Branches** | node shapes and fill for tips, internal nodes and nodes with styles; **Branch width** |
 
+**Scale** (Settings, off by default) draws a **scale bar** for a phylogram, with its length
+and the file's distance unit. In the window it stays at the bottom left however the tree is
+zoomed or scrolled, on the background's colour once the tree is larger than the window.
+Under a root-left tree it has a band of its own below the last row, in the window and in a
+file. Switching it refits a tree seen whole and leaves a zoomed one alone. A tree with a time
+axis shows no scale bar.
+
 **Reset to Defaults…** (Settings) restores every display setting, the theme and the tree
 colours.
 
@@ -1746,8 +1720,7 @@ This is the **home** of Archaeopteryx: the website (`docs/`, on GitHub Pages), t
 documentation, the citation metadata and the releases. The **source code** is in
 [`forester`](https://github.com/cmzmasek/forester), the Java library and command-line
 toolkit of which Archaeopteryx is the interactive front end; the release workflow here
-builds the installers from a pinned `forester` tag, so Archaeopteryx has its own
-versioned, citable identity. The **online version**,
+builds the installers from a pinned `forester` tag. The **online version**,
 [Archaeopteryx.js](https://cmzmasek.github.io/archaeopteryx-js/), is a separate
 implementation ([`archaeopteryx-js`](https://github.com/cmzmasek/archaeopteryx-js)) kept in
 step on what a shared tree depends on (formats, "Color by", node data).
