@@ -85,7 +85,8 @@ how long the last frames took to paint (never in an export). On screen, a very l
 simplified — once twenty or more tips share a pixel row, a subtree thinner than a row is
 one line from its root to its deepest tip; zoom in and every branch is drawn. Exports are
 never simplified, nor is the screen while branch widths, support as branch colour or
-**Break Long Branches** are shown; a branch with a colour of its own is always drawn.
+**Break Long Branches** are shown; a branch with a colour of its own in the file is always
+drawn while that colour is shown.
 
 ### Run from the jar
 
@@ -183,7 +184,8 @@ rank, **Seq** name, gene name, symbol and accession, **Metadata** — and what i
 **Confidence Values**, **Branch Length Values**, **Branch Events**, **Node Events**,
 **Domain Architectures**, **Sequence Alignment**, **Genome Regions**. **Show Internal / External
 Data** switch the internal and the tip labels; **Visual Styles/Branch Colors** and
-**Branch Widths** apply the styles a file carries; **Rollover** gives the hover cards.
+**Branch Widths** apply the styles a file carries; **Color Branches** lets the
+[Color-by field](#coloring-tips-by-their-data-color-by) paint the branches; **Rollover** gives the hover cards.
 
 **Layout — the five display types.** One row, one exclusive group:
 
@@ -381,7 +383,7 @@ complete. Internal nodes without labels stay unlabelled.
 
 ## Coloring tips by their data ("Color by")
 
-**Color by:** (left panel) colors every tip by one field — taxonomy (code, scientific
+**Color by:** (left panel) colors every tip, and the branches leading to it, by one field — taxonomy (code, scientific
 name, common name), sequence (name, symbol, gene name), or any metadata field (`host`,
 `country`, `year`, …). A category gets one color per value; a number individual colors
 or a gradient. Archaeopteryx.js uses the same rules, so a tree colors identically in
@@ -403,6 +405,16 @@ month 1–12, Nextstrain's `num_date`), and then as a number.
 **A tree opens already colored** by the first offered field that is not a very wide
 category, unless a figure saved with it says otherwise; a field you chose is never
 overridden. **Settings → Labels & Colors → Auto-color a newly opened tree** turns this off.
+
+**The branches are colored too** (**Color Branches**, a checkbox above *Display Data*,
+offered where the tree has a field to color by, on at first, saved with the figure). A
+branch wears the color of what it leads to: its node's own value (a tip, or an internal
+node with an inferred value), else the one value everything below it shares. A clade of
+mixed values, or one holding a tip without a value, keeps the default color, so a colored
+branch means "everything below is this". Under a gradient each tip's branch has its own
+color. While the field paints the branches, the tree's own branch colors are not shown;
+**Colorize Subtrees**, once applied, paints the branches instead, and so does support
+shown as branch color. Demo: `color-branches.xml`.
 
 **The legend** is a draggable card (double-click sends it home). Each row shows a color
 and its tip count; `[by count]` / `[A-Z]` flips the order; long legends show the top 20
@@ -981,7 +993,7 @@ reads a file exactly as the window does.
 | `posterior` | Branch support (confidence) | **Confidence Values**; support coloring / symbols |
 | node age `height` / `height_median` / `height_mean` + `height_95%_HPD={lo,hi}` (or `height_range`) | Node age with a 95% HPD interval | **Node Age Bars (HPD)** — on by itself for a dated tree with intervals |
 | discrete / geographic traits (e.g. `location`) with posterior state sets | **Ancestral-state pie charts** | the **"Ancestral pie:"** dropdown (appears when the tree has such a trait); their diameter under **Settings → Fonts, Nodes and Branches → Ancestral pie size** (per tab, saved with the figure; 0 = automatic: 2.5 × the node size, at least 10 px) |
-| FigTree's `!color` — `#RRGGBB` or, as FigTree writes it, a signed integer (`!color=#-8381639`) | In the tree: the **branch color**. In a Nexus `taxlabels` block (`'NewYork_454'[&!color=#-8381639]`): the tip's **label color** | **Visual Styles/Branch Colors** |
+| FigTree's `!color` — `#RRGGBB` or, as FigTree writes it, a signed integer (`!color=#-8381639`) | In the tree: the **branch color**. In a Nexus `taxlabels` block (`'NewYork_454'[&!color=#-8381639]`): the tip's **label color** | **Visual Styles/Branch Colors** (branch colors: with **Color Branches** off or no Color-by field) |
 | any other field (`rate`, `length_*`, custom traits, …) | A metadata field `beast:<key>` | **Color by**, **Size by**, **Metadata Fields** |
 
 Nothing is discarded; a malformed field is skipped rather than refusing the file. An
