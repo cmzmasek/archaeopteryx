@@ -950,6 +950,13 @@ on the whole tree, and the picture is narrowed again afterwards. **Export Node D
 Subtree** are not offered while tips are held back. A tree saved while it is shown this way
 keeps the switch and its searches in its figure and reopens showing the same tips, in the
 program and from `aptx_render`; **Reset to Defaults** switches it off.
+
+**Tree from Tips Shown** (the button under **Show Only Matches**) cuts the tips
+shown out into a tree of their own, opened in a new tab. A clade left with a single branch
+gives way to it, the branch lengths summed. The new tree is named after the one it came
+from and the number of its tips (`mammals_12tips`), and its description says which search
+showed them. The tree it is cut from, and what that tab shows, stay as they are. The
+button is greyed, with the reason, while no search holds tips back and in a subtree view.
 Demo: `show-only-matches.xml`.
 
 ---
