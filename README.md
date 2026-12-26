@@ -278,7 +278,7 @@ Non-Matches**; all tips hit fills it and bolds the label.
 order, gradient and size ranges, heat-map scales, and the alignment's conservation and
 consensus are over all the tips of the tree shown, those in collapsed clades too. A legend
 row whose value only collapsed tips carry stays in its place with its full count, drawn
-**greyed**; hover it and it says *only in collapsed clades*; a click still sets its colour.
+**greyed**; hover it and it says *Only in collapsed clades*; a click still sets its colour.
 A **subtree view** is different: there the numbers are that subtree's own.
 
 **Support dots** (*Settings → Fonts, Nodes and Branches → Show support as*) put one
@@ -398,7 +398,8 @@ barely repeat. **Never offered:** a single-valued field, an identifier-like text
 different value on every tip), a field some tip carries twice, and fields about the
 *record* — ids, accessions, taxon ids, authors, data-use terms, embargo dates. On a tree
 that states branch events, a field named `mutations` (TreeTime's text of the same
-mutations, in any namespace) is not offered either. A field
+mutations, in any namespace) is not offered as text either; one holding only numbers
+(a count of mutations) is offered like any other number. A field
 named for a **date** or **month** is offered only when every value is a number (a year, a
 month 1–12, Nextstrain's `num_date`), and then as a number.
 
@@ -900,6 +901,56 @@ centred in view. **Bold Found Labels**, **Dim Non-Matches** and **Pulse Found No
 (**Settings → Labels & Colors**) make them stand out. A **Found / Selected: N** counter at
 the right of the menu bar totals the highlighted nodes (hits and manual selection are
 one); hover it for the A / B / Selected breakdown.
+
+### Show Only Matches
+
+**Show Only Matches** (control panel, under *Search Options*) takes every tip the searches
+do not speak for out of the picture and lays the tree out on the rest, in every layout:
+
+- A **tip** speaks for itself.
+- A hit on an **internal node** by its name, a taxonomy field, a branch event or a number
+  of its own (branch length, support, a structure field) means its **whole clade**.
+- A hit on an internal node in a **metadata or sequence field** (an inferred host or
+  region, say) stands only for the tips below it that **state nothing** in that field,
+  down to the next ancestor stating another value. Tips stating another value are not shown.
+
+With both boxes filled, **A AND B** shows the tips both speak for, otherwise the tips of
+either. **Inverse** shows the tips among the non-matches. A node selected by hand is
+highlighted and holds no tip back.
+
+A chip at the head of the legends reads **N of M tips shown**, on screen and in exported
+pictures; its **×** (or unticking the box) shows every tip again. A search that matches no
+tip hides nothing and says **No tip matches: all N shown**. Where the Color-by legend was
+moved by hand, the chip stands on it.
+
+Two hands on the search set it for you:
+
+- **A click on a count in the Color-by legend** shows only that row's tips: **Search (A)**
+  asks the row's field for the row's value (every spelling the row folds together, as a
+  regular expression; a number by its value). Offered for metadata fields.
+- **Dates: From / To** (control panel, under the search boxes) are shown where the tree has
+  a numeric metadata field named `num_date` (a decimal year, as Nextstrain and TreeTime
+  write it) and the tips are not all on one date. Moving a slider sets **Search (B)** to a
+  range of that field; the whole range empties it again.
+
+Both tick **Show Only Matches**, untick **Inverse**, and set **Combine** to **A AND B**
+where the other box holds a search that can match.
+
+On screen, the Color-by legend keeps the values Show Only Matches took out: after the rows
+shown, dimmed, each with the count it has over every tip (hover: *Not among the tips
+shown*). Their counts can be clicked; their colours cannot be changed. An exported picture
+lists only what it shows.
+
+The branches on the way to the tips shown are drawn as they are, every length unchanged; a
+collapsed clade stays collapsed. Legends, counts, the alignment and the hit stepping
+describe the tips shown. **The tree is not changed**: a search looks at every tip; saved
+tree files and **Tree as Text** hold every tip; editing, undo, ordering and re-rooting act
+on the whole tree, and the picture is narrowed again afterwards. **Export Node Data
+(TSV)…** and **Export Sequences (FASTA)…** list the tips shown. **Delete** and **Cut
+Subtree** are not offered while tips are held back. A tree saved while it is shown this way
+keeps the switch and its searches in its figure and reopens showing the same tips, in the
+program and from `aptx_render`; **Reset to Defaults** switches it off.
+Demo: `show-only-matches.xml`.
 
 ---
 
